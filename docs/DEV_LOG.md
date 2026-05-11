@@ -582,6 +582,38 @@ Proximos passos:
 - avaliar a proxima camada de interacao por acao de item
 - preparar a transicao futura desses estados para dados remotos
 
+### Sessao 018 — Top bar e tabs de recursos principais
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- criada uma `AppTopBar` compartilhada inspirada na linguagem da landing page
+- aplicada a nova barra superior em todas as stacks principais
+- reorganizada a tab bar para expor `Inicio`, `Avisos`, `Agenda`, `Rotina` e `Escola`
+
+Arquivos criados/alterados:
+- `src/design-system/components/AppTopBar.tsx`
+- `src/design-system/components/index.ts`
+- `src/navigation/AppNavigator.tsx`
+- `src/navigation/types.ts`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- adaptar a referencia visual da landing para um top app bar nativo, e nao copiar o header web literalmente
+- manter a `Home` como hub, mas expor os recursos mais importantes diretamente nas tabs
+- agrupar recursos complementares dentro da tab `Escola`
+
+Pendencias:
+- avaliar se a `Home` ainda precisa exibir todos os atalhos agora que as tabs ficaram mais completas
+- revisar futura estrategia de iconografia real para substituir os glifos tipograficos
+- decidir quando `Escola` precisa de subdivisao interna mais forte
+
+Proximos passos:
+- refinar os atalhos da `Home` em funcao da nova tab bar
+- revisar se a top bar deve ganhar acao contextual real
+- avaliar a evolucao visual da stack `Escola`
+
 ## Backlog tecnico
 
 ### A fazer
@@ -615,6 +647,7 @@ Proximos passos:
 - contratos e mocks mais proximos do produto real
 - interacoes locais nos modulos mais maduros
 - interacoes locais expandidas para galeria, perfil e pedagogia
+- top bar compartilhada e tabs orientadas aos recursos principais
 
 ### Concluido
 
@@ -637,6 +670,7 @@ Proximos passos:
 - enriquecimento inicial dos contratos e mocks dos modulos
 - filtros e selecao local em comunicados, agenda e rotina diaria
 - filtros e selecao local em galeria, perfil da crianca e atividades pedagogicas
+- navegacao superior inspirada na landing e nova distribuicao da tab bar
 
 ## Notas para proximas sessoes
 

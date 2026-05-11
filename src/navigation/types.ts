@@ -7,6 +7,7 @@ export type HomeStackParamList = {
 };
 
 export type SchoolStackParamList = {
+  PedagogicalActivities: undefined;
   Gallery: undefined;
   StudentProfile: undefined;
   SchoolInfo: undefined;
@@ -14,5 +15,8 @@ export type SchoolStackParamList = {
 
 export type RootTabParamList = {
   Inicio: undefined;
+  Avisos: undefined;
+  Agenda: undefined;
+  Rotina: undefined;
   Escola: undefined;
 };

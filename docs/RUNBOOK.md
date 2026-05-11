@@ -151,9 +151,13 @@ Modulos com tela base navegavel hoje:
 
 Estrutura de navegacao atual:
 
-- tab `Inicio`: Home, Comunicados, Agenda, Rotina diaria e Atividades pedagogicas
-- tab `Escola`: Galeria, Perfil da crianca e Central da escola
-- tabs com badges e icones tipograficos simples, sem dependencia extra de icones
+- tab `Inicio`: Home e atalhos destacados
+- tab `Avisos`: Comunicados
+- tab `Agenda`: Agenda
+- tab `Rotina`: Rotina diaria
+- tab `Escola`: Atividades pedagogicas, Galeria, Perfil da crianca e Central da escola
+- top bar compartilhada com shell flutuante inspirada na landing page
+- tabs com glifos tipograficos simples, sem dependencia extra de icones
 
 ## O que nao faz hoje
 
@@ -214,10 +218,10 @@ Riscos conhecidos:
 - ainda nao existe estrategia de assets remotos
 - a Home ainda e apenas uma tela demonstrativa
 - estados de loading/error/empty agora usam componentes compartilhados simples
-- tabs ainda estao em versao funcional minima, sem icones ou refinamento de UX
+- a tab bar ainda usa glifos tipograficos temporarios, sem iconografia definitiva
 - cargas assicronas agora compartilham um hook utilitario simples
 - a Home ja foi refinada visualmente, mas ainda nao representa layout final de produto
-- badges das tabs ainda sao estaticos e representam agrupamento estrutural, nao dados reais
+- a top bar ainda nao possui acoes contextuais reais, apenas contexto visual e navegacao
 - `Comunicados` e `Agenda` ja usam composicao mais proxima de produto, mas ainda com mocks locais
 - `Rotina diaria` tambem ja foi evoluida para uma composicao de produto inicial
 - `Galeria` e `Perfil da crianca` agora seguem a mesma linha de composicao de produto inicial
@@ -225,6 +229,7 @@ Riscos conhecidos:
 - contratos e mocks dos modulos ja incluem metadados de publico, prioridade, status, contexto pedagogico e contato institucional
 - `Comunicados`, `Agenda` e `Rotina diaria` agora possuem filtros ou selecao local para validar interacoes sem backend
 - `Galeria`, `Perfil da crianca` e `Atividades pedagogicas` agora seguem o mesmo padrao de interacao local
+- a navegacao agora combina top bar compartilhada e tabs orientadas aos principais recursos
 
 ## Troubleshooting rapido
 
