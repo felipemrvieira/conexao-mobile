@@ -45,3 +45,12 @@ export type StudentProfile = {
   classroom: string;
   guardianName: string;
 };
+
+export type SchoolInfo = {
+  id: string;
+  address: string;
+  contactPhone: string;
+  contactEmail: string;
+  officeHours: string;
+  notes: string;
+};

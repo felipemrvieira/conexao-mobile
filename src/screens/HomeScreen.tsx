@@ -1,9 +1,21 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { currentTenant } from "../config/tenant/currentTenant";
 import { env } from "../config/env";
-import { Box, Button, Card, Logo, Screen, Text } from "../design-system/components";
+import {
+  Box,
+  Button,
+  Card,
+  ErrorState,
+  LoadingState,
+  Logo,
+  Screen,
+  Text,
+} from "../design-system/components";
 import { useTheme } from "../design-system/theme";
+import type { HomeStackParamList } from "../navigation/types";
 import { getAnnouncements } from "../services/announcements.service";
 import { getCalendarEvents } from "../services/calendar.service";
 import { getDailyReports } from "../services/dailyReports.service";
@@ -28,6 +40,15 @@ const moduleLabels = {
   schoolInfo: "Central da escola",
 } as const;
 
+const moduleRoutes: Partial<
+  Record<keyof typeof moduleLabels, keyof HomeStackParamList>
+> = {
+  announcements: "Announcements",
+  calendar: "Calendar",
+  dailyReports: "DailyReports",
+  pedagogicalActivities: "PedagogicalActivities",
+};
+
 function getGreeting() {
   const hour = new Date().getHours();
 
@@ -44,26 +65,60 @@ function getGreeting() {
 
 export function HomeScreen() {
   const theme = useTheme();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<HomeState>({
     announcements: [],
     events: [],
     reports: [],
   });
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let isMounted = true;
+  async function loadHomeData() {
+    setLoading(true);
+    setError(null);
 
-    async function loadHome() {
+    try {
       const [announcements, events, reports] = await Promise.all([
         getAnnouncements(),
         getCalendarEvents(),
         getDailyReports(),
       ]);
 
-      if (isMounted) {
-        setData({ announcements, events, reports });
-        setLoading(false);
+      setData({ announcements, events, reports });
+    } catch {
+      setError("Nao foi possivel carregar os dados iniciais da Home.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadHome() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const [announcements, events, reports] = await Promise.all([
+          getAnnouncements(),
+          getCalendarEvents(),
+          getDailyReports(),
+        ]);
+
+        if (isMounted) {
+          setData({ announcements, events, reports });
+        }
+      } catch {
+        if (isMounted) {
+          setError("Nao foi possivel carregar os dados iniciais da Home.");
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     }
 
@@ -100,7 +155,11 @@ export function HomeScreen() {
             {getGreeting()}, esta Home e uma base mockada para validar tenant,
             tema e modulos habilitados.
           </Text>
-          <Button title="Tenant atual" onPress={() => undefined} />
+          <Button
+            title={`Tenant: ${currentTenant.id}`}
+            variant="ghost"
+            onPress={() => undefined}
+          />
         </Card>
 
         <Card>
@@ -112,28 +171,49 @@ export function HomeScreen() {
               gap: theme.spacing.sm,
             }}
           >
-            {enabledModules.map((moduleKey) => (
-              <Box
-                key={moduleKey}
-                padding="sm"
-                radius="pill"
-                backgroundColor="background"
-                borderColor="border"
-                borderWidth={1}
-              >
-                <Text variant="label" color="primary">
-                  {moduleLabels[moduleKey]}
-                </Text>
-              </Box>
-            ))}
+            {enabledModules.map((moduleKey) => {
+              const route = moduleRoutes[moduleKey];
+
+              return (
+                <Pressable
+                  key={moduleKey}
+                  onPress={() => {
+                    if (route) {
+                      navigation.navigate(route);
+                    }
+                  }}
+                  disabled={!route}
+                >
+                  {({ pressed }) => (
+                    <Box
+                      padding="sm"
+                      radius="pill"
+                      backgroundColor={route ? "surface" : "background"}
+                      borderColor="border"
+                      borderWidth={1}
+                      style={{
+                        opacity: route ? (pressed ? 0.75 : 1) : 0.5,
+                      }}
+                    >
+                      <Text variant="label" color="primary">
+                        {moduleLabels[moduleKey]}
+                      </Text>
+                    </Box>
+                  )}
+                </Pressable>
+              );
+            })}
           </View>
         </Card>
 
         {loading ? (
-          <Card style={{ alignItems: "center" }}>
-            <ActivityIndicator color={theme.colors.primary} />
-            <Text color="mutedText">Carregando dados mockados...</Text>
-          </Card>
+          <LoadingState message="Carregando dados mockados..." />
+        ) : error ? (
+          <ErrorState
+            title="Falha ao carregar a Home"
+            description={error}
+            onRetry={() => void loadHomeData()}
+          />
         ) : (
           <>
             <Card>
@@ -146,6 +226,11 @@ export function HomeScreen() {
                   </Box>
                 ))}
               </Box>
+              <Button
+                title="Ver comunicados"
+                variant="ghost"
+                onPress={() => navigation.navigate("Announcements")}
+              />
             </Card>
 
             <Card>
@@ -160,6 +245,11 @@ export function HomeScreen() {
                   </Box>
                 ))}
               </Box>
+              <Button
+                title="Ver agenda"
+                variant="ghost"
+                onPress={() => navigation.navigate("Calendar")}
+              />
             </Card>
 
             <Card>
@@ -177,6 +267,11 @@ export function HomeScreen() {
                   </Box>
                 ))}
               </Box>
+              <Button
+                title="Ver rotina diaria"
+                variant="ghost"
+                onPress={() => navigation.navigate("DailyReports")}
+              />
             </Card>
           </>
         )}

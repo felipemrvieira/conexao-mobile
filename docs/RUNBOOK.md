@@ -136,6 +136,21 @@ Na versao atual, a app inicia em uma `HomeScreen` demonstravel e exibe:
 - eventos mockados
 - rotina diaria mockada
 
+Modulos com tela base navegavel hoje:
+
+- `Comunicados`
+- `Agenda`
+- `Rotina diaria`
+- `Atividades pedagogicas`
+- `Galeria`
+- `Perfil da crianca`
+- `Central da escola`
+
+Estrutura de navegacao atual:
+
+- tab `Inicio`: Home, Comunicados, Agenda, Rotina diaria e Atividades pedagogicas
+- tab `Escola`: Galeria, Perfil da crianca e Central da escola
+
 ## O que nao faz hoje
 
 - login real
@@ -193,6 +208,8 @@ Riscos conhecidos:
 - ainda nao existe estrategia de fontes por tenant
 - ainda nao existe estrategia de assets remotos
 - a Home ainda e apenas uma tela demonstrativa
+- estados de loading/error/empty agora usam componentes compartilhados simples
+- tabs ainda estao em versao funcional minima, sem icones ou refinamento de UX
 
 ## Troubleshooting rapido
 
