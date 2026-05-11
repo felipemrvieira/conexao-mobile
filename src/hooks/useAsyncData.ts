@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type UseAsyncDataOptions<T> = {
   loader: () => Promise<T>;
@@ -11,16 +11,19 @@ export function useAsyncData<T>({
   initialData,
   errorMessage,
 }: UseAsyncDataOptions<T>) {
+  const loaderRef = useRef(loader);
   const [data, setData] = useState<T>(initialData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  loaderRef.current = loader;
 
   async function reload() {
     setLoading(true);
     setError(null);
 
     try {
-      const response = await loader();
+      const response = await loaderRef.current();
       setData(response);
     } catch {
       setError(errorMessage);
@@ -37,7 +40,7 @@ export function useAsyncData<T>({
       setError(null);
 
       try {
-        const response = await loader();
+        const response = await loaderRef.current();
 
         if (isMounted) {
           setData(response);
@@ -58,7 +61,7 @@ export function useAsyncData<T>({
     return () => {
       isMounted = false;
     };
-  }, [errorMessage, loader]);
+  }, [errorMessage]);
 
   return {
     data,
