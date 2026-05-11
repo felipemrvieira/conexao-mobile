@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import {
   Box,
@@ -10,8 +9,8 @@ import {
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
+import { useAsyncData } from "../hooks/useAsyncData";
 import { getCalendarEvents } from "../services/calendar.service";
-import type { CalendarEvent } from "../types/models";
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString("pt-BR", {
@@ -25,54 +24,11 @@ function formatDate(value: string) {
 
 export function CalendarScreen() {
   const theme = useTheme();
-  const [items, setItems] = useState<CalendarEvent[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  async function load() {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const events = await getCalendarEvents();
-      setItems(events);
-    } catch {
-      setError("Nao foi possivel carregar a agenda no momento.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadScreen() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const events = await getCalendarEvents();
-
-        if (isMounted) {
-          setItems(events);
-        }
-      } catch {
-        if (isMounted) {
-          setError("Nao foi possivel carregar a agenda no momento.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadScreen();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: items, loading, error, reload } = useAsyncData({
+    loader: getCalendarEvents,
+    initialData: [],
+    errorMessage: "Nao foi possivel carregar a agenda no momento.",
+  });
 
   return (
     <Screen padded={false}>
@@ -96,7 +52,7 @@ export function CalendarScreen() {
           <ErrorState
             title="Falha ao carregar"
             description={error}
-            onRetry={() => void load()}
+            onRetry={() => void reload()}
           />
         ) : items.length === 0 ? (
           <EmptyState

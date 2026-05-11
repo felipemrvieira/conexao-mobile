@@ -131,10 +131,13 @@ Na versao atual, a app inicia em uma `HomeScreen` demonstravel e exibe:
 - logo do tenant atual
 - nome da escola
 - slogan
+- resumo visual do dia
 - atalhos baseados em `featureFlags`
 - comunicados mockados
 - eventos mockados
 - rotina diaria mockada
+- bloco pedagogico resumido
+- indicadores simples da fundacao atual
 
 Modulos com tela base navegavel hoje:
 
@@ -150,6 +153,7 @@ Estrutura de navegacao atual:
 
 - tab `Inicio`: Home, Comunicados, Agenda, Rotina diaria e Atividades pedagogicas
 - tab `Escola`: Galeria, Perfil da crianca e Central da escola
+- tabs com badges e icones tipograficos simples, sem dependencia extra de icones
 
 ## O que nao faz hoje
 
@@ -210,6 +214,9 @@ Riscos conhecidos:
 - a Home ainda e apenas uma tela demonstrativa
 - estados de loading/error/empty agora usam componentes compartilhados simples
 - tabs ainda estao em versao funcional minima, sem icones ou refinamento de UX
+- cargas assicronas agora compartilham um hook utilitario simples
+- a Home ja foi refinada visualmente, mas ainda nao representa layout final de produto
+- badges das tabs ainda sao estaticos e representam agrupamento estrutural, nao dados reais
 
 ## Troubleshooting rapido
 

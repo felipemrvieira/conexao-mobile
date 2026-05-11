@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import {
   Box,
@@ -10,59 +9,16 @@ import {
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
+import { useAsyncData } from "../hooks/useAsyncData";
 import { getPedagogicalActivities } from "../services/pedagogicalActivities.service";
-import type { PedagogicalActivity } from "../types/models";
 
 export function PedagogicalActivitiesScreen() {
   const theme = useTheme();
-  const [items, setItems] = useState<PedagogicalActivity[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  async function load() {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const activities = await getPedagogicalActivities();
-      setItems(activities);
-    } catch {
-      setError("Nao foi possivel carregar as atividades pedagogicas.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadScreen() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const activities = await getPedagogicalActivities();
-
-        if (isMounted) {
-          setItems(activities);
-        }
-      } catch {
-        if (isMounted) {
-          setError("Nao foi possivel carregar as atividades pedagogicas.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadScreen();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: items, loading, error, reload } = useAsyncData({
+    loader: getPedagogicalActivities,
+    initialData: [],
+    errorMessage: "Nao foi possivel carregar as atividades pedagogicas.",
+  });
 
   return (
     <Screen padded={false}>
@@ -86,7 +42,7 @@ export function PedagogicalActivitiesScreen() {
           <ErrorState
             title="Falha ao carregar"
             description={error}
-            onRetry={() => void load()}
+            onRetry={() => void reload()}
           />
         ) : items.length === 0 ? (
           <EmptyState

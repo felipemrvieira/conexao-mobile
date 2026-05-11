@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import {
   Box,
@@ -10,8 +9,8 @@ import {
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
+import { useAsyncData } from "../hooks/useAsyncData";
 import { getGalleryAlbums } from "../services/gallery.service";
-import type { GalleryAlbum } from "../types/models";
 
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("pt-BR", {
@@ -23,54 +22,11 @@ function formatDate(value: string) {
 
 export function GalleryScreen() {
   const theme = useTheme();
-  const [items, setItems] = useState<GalleryAlbum[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  async function load() {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const albums = await getGalleryAlbums();
-      setItems(albums);
-    } catch {
-      setError("Nao foi possivel carregar a galeria no momento.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadScreen() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const albums = await getGalleryAlbums();
-
-        if (isMounted) {
-          setItems(albums);
-        }
-      } catch {
-        if (isMounted) {
-          setError("Nao foi possivel carregar a galeria no momento.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadScreen();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: items, loading, error, reload } = useAsyncData({
+    loader: getGalleryAlbums,
+    initialData: [],
+    errorMessage: "Nao foi possivel carregar a galeria no momento.",
+  });
 
   return (
     <Screen padded={false}>
@@ -94,7 +50,7 @@ export function GalleryScreen() {
           <ErrorState
             title="Falha ao carregar"
             description={error}
-            onRetry={() => void load()}
+            onRetry={() => void reload()}
           />
         ) : items.length === 0 ? (
           <EmptyState

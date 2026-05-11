@@ -259,6 +259,101 @@ Proximos passos:
 - comecar refinamento visual e estrutural da Home
 - revisar se tabs precisam de icones e estados mais ricos
 
+### Sessao 008 — Hook utilitario de carga assicrona
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- criado um hook simples para padronizar `loading`, `error`, `data` e `reload`
+- aplicado o hook na Home e nas telas modulares existentes
+- reduzida a repeticao de logica assicrona nas telas
+
+Arquivos criados/alterados:
+- `src/hooks/useAsyncData.ts`
+- `src/screens/HomeScreen.tsx`
+- `src/screens/AnnouncementsScreen.tsx`
+- `src/screens/CalendarScreen.tsx`
+- `src/screens/DailyReportsScreen.tsx`
+- `src/screens/GalleryScreen.tsx`
+- `src/screens/StudentProfileScreen.tsx`
+- `src/screens/SchoolInfoScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- manter o hook pequeno e focado em leitura assicrona
+- nao adicionar cache, invalidacao ou transformacoes nele nesta etapa
+- preservar `retry` como `reload` retornado pelo hook
+
+Pendencias:
+- refinar a Home visualmente e estruturalmente
+- decidir se tabs precisam de icones
+- avaliar futuras necessidades de cache local
+
+Proximos passos:
+- comecar refinamento visual e estrutural da Home
+- revisar se tabs precisam de icones e estados mais ricos
+- avaliar se alguma tela ja precisa de composicao mais proxima do produto
+
+### Sessao 009 — Refinamento estrutural da Home
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- reorganizada a Home em blocos mais proximos de dashboard de produto
+- separados acessos principais, visao do dia, comunicacao, agenda, rotina e contexto pedagogico
+- melhorada a leitura dos dados mockados sem introduzir regra de negocio nova
+
+Arquivos criados/alterados:
+- `src/screens/HomeScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- manter a Home ainda como vitrine estrutural, mas com hierarquia de conteudo mais clara
+- usar os dados existentes para criar contexto de produto sem adicionar novos contratos
+- manter modulos nao navegaveis como itens futuros, nao como elementos quebrados
+
+Pendencias:
+- revisar se tabs precisam de icones e estados mais ricos
+- decidir se alguma tela modular precisa evoluir visualmente antes da API real
+- avaliar refinamento dos componentes base do design system
+
+Proximos passos:
+- revisar se tabs precisam de icones e estados mais ricos
+- avaliar se alguma tela ja precisa de composicao mais proxima do produto
+- decidir se o DS precisa de componentes adicionais de lista e section header
+
+### Sessao 010 — Enriquecimento visual das tabs
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- adicionados icones tipograficos simples nas tabs
+- adicionados badges estruturais nas tabs principais
+- melhorado o estado visual ativo da navegacao sem instalar dependencia extra
+
+Arquivos criados/alterados:
+- `src/navigation/AppNavigator.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- evitar dependencia extra de icones nesta etapa
+- usar badges apenas como indicador estrutural temporario
+- manter a navegacao leve enquanto o produto ainda esta em fundacao
+
+Pendencias:
+- avaliar se tabs precisam de icones definitivos
+- decidir quando badges devem passar a refletir dados reais
+- revisar se o DS precisa de componentes adicionais de lista e section header
+
+Proximos passos:
+- avaliar se alguma tela ja precisa de composicao mais proxima do produto
+- decidir se o DS precisa de componentes adicionais de lista e section header
+- revisar futura estrategia de iconografia
+
 ## Backlog tecnico
 
 ### A fazer
@@ -282,6 +377,9 @@ Proximos passos:
 - estados compartilhados de tela
 - modulo pedagogico base navegavel
 - tabs com stacks internas
+- hook utilitario de carga assicrona
+- home refinada estruturalmente
+- tabs com estados visuais enriquecidos
 
 ### Concluido
 
@@ -294,6 +392,9 @@ Proximos passos:
 - componentes compartilhados de loading, erro e vazio
 - tela base de atividades pedagogicas
 - navegacao principal segmentada por tabs
+- consolidacao da camada assicrona basica
+- dashboard inicial da Home
+- tabs com badges e icones tipograficos
 
 ## Notas para proximas sessoes
 

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import { currentTenant } from "../config/tenant/currentTenant";
 import {
@@ -11,59 +10,16 @@ import {
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
+import { useAsyncData } from "../hooks/useAsyncData";
 import { getSchoolInfo } from "../services/schoolInfo.service";
-import type { SchoolInfo } from "../types/models";
 
 export function SchoolInfoScreen() {
   const theme = useTheme();
-  const [info, setInfo] = useState<SchoolInfo | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  async function load() {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await getSchoolInfo();
-      setInfo(response);
-    } catch {
-      setError("Nao foi possivel carregar as informacoes da escola.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadScreen() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const response = await getSchoolInfo();
-
-        if (isMounted) {
-          setInfo(response);
-        }
-      } catch {
-        if (isMounted) {
-          setError("Nao foi possivel carregar as informacoes da escola.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadScreen();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: info, loading, error, reload } = useAsyncData({
+    loader: getSchoolInfo,
+    initialData: null,
+    errorMessage: "Nao foi possivel carregar as informacoes da escola.",
+  });
 
   return (
     <Screen padded={false}>
@@ -87,7 +43,7 @@ export function SchoolInfoScreen() {
           <ErrorState
             title="Falha ao carregar"
             description={error}
-            onRetry={() => void load()}
+            onRetry={() => void reload()}
           />
         ) : info ? (
           <Card>

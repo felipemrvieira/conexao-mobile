@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import {
   Box,
@@ -10,59 +9,16 @@ import {
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
+import { useAsyncData } from "../hooks/useAsyncData";
 import { getStudents } from "../services/students.service";
-import type { StudentProfile } from "../types/models";
 
 export function StudentProfileScreen() {
   const theme = useTheme();
-  const [items, setItems] = useState<StudentProfile[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  async function load() {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const students = await getStudents();
-      setItems(students);
-    } catch {
-      setError("Nao foi possivel carregar os perfis no momento.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadScreen() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const students = await getStudents();
-
-        if (isMounted) {
-          setItems(students);
-        }
-      } catch {
-        if (isMounted) {
-          setError("Nao foi possivel carregar os perfis no momento.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadScreen();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: items, loading, error, reload } = useAsyncData({
+    loader: getStudents,
+    initialData: [],
+    errorMessage: "Nao foi possivel carregar os perfis no momento.",
+  });
 
   return (
     <Screen padded={false}>
@@ -86,7 +42,7 @@ export function StudentProfileScreen() {
           <ErrorState
             title="Falha ao carregar"
             description={error}
-            onRetry={() => void load()}
+            onRetry={() => void reload()}
           />
         ) : items.length === 0 ? (
           <EmptyState
