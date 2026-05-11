@@ -12,10 +12,10 @@ export function Logo({ width = 160, height = 64, style }: LogoProps) {
 
   return (
     <Image
-      source={theme.client.logo}
+      source={theme.tenant.logo}
       resizeMode="contain"
       style={[{ width, height }, style]}
-      accessibilityLabel={`${theme.client.name} logo`}
+      accessibilityLabel={`${theme.tenant.schoolName} logo`}
     />
   );
 }

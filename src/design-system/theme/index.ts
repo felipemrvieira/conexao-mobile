@@ -1,3 +1,4 @@
 export { ThemeProvider, useTheme } from "./ThemeProvider";
-export { buildAppTheme } from "./buildAppTheme";
-export type { AppTheme, ThemeMode } from "./types";
+export { createTheme } from "./createTheme";
+export { defaultTokens } from "./defaultTokens";
+export type { AppTheme, ThemeMode } from "./theme.types";

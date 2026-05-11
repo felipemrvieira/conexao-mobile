@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "main": "index.ts",
   "scripts": {
-    "start": "APP_CLIENT=default expo start",
-    "start:default": "APP_CLIENT=default expo start",
-    "start:conexao": "APP_CLIENT=escola-conexao expo start",
+    "start": "EXPO_PUBLIC_TENANT=default APP_CLIENT=default expo start",
+    "start:default": "EXPO_PUBLIC_TENANT=default APP_CLIENT=default expo start",
+    "start:conexao": "EXPO_PUBLIC_TENANT=escola-conexao APP_CLIENT=escola-conexao expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "build:android:default": "APP_CLIENT=default eas build -p android",
-    "build:ios:default": "APP_CLIENT=default eas build -p ios",
-    "build:android:conexao": "APP_CLIENT=escola-conexao eas build -p android",
-    "build:ios:conexao": "APP_CLIENT=escola-conexao eas build -p ios"
+    "build:android:default": "EXPO_PUBLIC_TENANT=default APP_CLIENT=default eas build -p android",
+    "build:ios:default": "EXPO_PUBLIC_TENANT=default APP_CLIENT=default eas build -p ios",
+    "build:android:conexao": "EXPO_PUBLIC_TENANT=escola-conexao APP_CLIENT=escola-conexao eas build -p android",
+    "build:ios:conexao": "EXPO_PUBLIC_TENANT=escola-conexao APP_CLIENT=escola-conexao eas build -p ios"
   },
   "dependencies": {
     "@react-navigation/native": "^7.2.4",

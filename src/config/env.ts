@@ -1,5 +1,6 @@
 import Constants from "expo-constants";
-import type { AppEnvironment } from "../../clients/types";
+
+export type AppEnvironment = "development" | "staging" | "production";
 
 type RuntimeExtra = {
   appEnv?: AppEnvironment;

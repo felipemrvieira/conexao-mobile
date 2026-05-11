@@ -1,13 +1,15 @@
 import { createContext, useContext } from "react";
 import type { PropsWithChildren } from "react";
-import { appTheme } from "../../config/client";
-import type { AppTheme } from "./types";
+import { currentTenant } from "../../config/tenant/currentTenant";
+import { createTheme } from "./createTheme";
+import type { AppTheme } from "./theme.types";
 
-const ThemeContext = createContext<AppTheme>(appTheme);
+const theme = createTheme(currentTenant);
+const ThemeContext = createContext<AppTheme>(theme);
 
 export function ThemeProvider({ children }: PropsWithChildren) {
   return (
-    <ThemeContext.Provider value={appTheme}>{children}</ThemeContext.Provider>
+    <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
   );
 }
 

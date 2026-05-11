@@ -2,26 +2,23 @@
 
 ## Visao geral
 
-Esta base foi criada para evoluir um app Expo/React Native multi-cliente sem hardcode de produto.
+Esta base foi criada para evoluir um app Expo/React Native white-label sem hardcode de produto.
 
 Estrutura principal:
 
 ```txt
-clients/
-  default/
-    app.config.ts
-    theme.ts
-    assets/
-  escola-conexao/
-    app.config.ts
-    theme.ts
-    assets/
-
 src/
   config/
+    tenant/
   design-system/
+  mocks/
+  services/
   navigation/
   screens/
+
+clients/
+  default/assets/
+  escola-conexao/assets/
 ```
 
 ## Como executar
@@ -30,6 +27,13 @@ src/
 npm install
 npm run start:default
 npm run start:conexao
+```
+
+Tambem e possivel rodar manualmente:
+
+```bash
+EXPO_PUBLIC_TENANT=default npx expo start
+EXPO_PUBLIC_TENANT=escola-conexao npx expo start
 ```
 
 Builds:
@@ -41,82 +45,81 @@ npm run build:ios:conexao
 
 Os scripts usam variaveis Unix inline. Em Windows, prefira `cross-env` no futuro.
 
-## Como o cliente atual e resolvido
+## Como o tenant atual e resolvido
 
-- `APP_CLIENT` define o cliente desejado.
-- O `app.config.ts` raiz resolve esse cliente antes do Expo iniciar.
-- `src/config/client.ts` le a configuracao exposta em `extra.appClient`.
-- Se `APP_CLIENT` nao existir ou for invalido, o fallback vai para `default`.
+- `EXPO_PUBLIC_TENANT` define o tenant desejado.
+- `APP_CLIENT` foi mantido como fallback de compatibilidade para scripts locais.
+- O `app.config.ts` raiz resolve esse tenant antes do Expo iniciar.
+- `src/config/tenant/currentTenant.ts` le a configuracao exposta em `extra.appTenant`.
+- Se a variavel nao existir ou for invalida, o fallback vai para `default`.
 
-## Como adicionar um novo cliente
+## Como adicionar um novo tenant local de demo
 
-1. Crie `clients/novo-cliente/`.
-2. Adicione `clients/novo-cliente/app.config.ts`.
-3. Adicione `clients/novo-cliente/theme.ts`.
-4. Coloque assets em `clients/novo-cliente/assets/`.
-5. Registre o cliente em `clients/index.ts`.
-6. Crie scripts no `package.json` se quiser atalhos de execucao/build.
+1. Crie `clients/novo-tenant/assets/`.
+2. Adicione `src/config/tenant/tenants/novoTenant.tenant.ts`.
+3. Registre o tenant em `src/config/tenant/tenant.registry.ts`.
+4. Registre a versao Expo em `src/config/tenant/tenant.registry.expo.js`.
+5. Crie scripts no `package.json` se quiser atalhos locais.
 
 Exemplo:
 
 ```txt
+src/config/tenant/tenants/
+  minhaEscola.tenant.ts
+
 clients/
-  minha-marca/
-    app.config.ts
-    theme.ts
+  minha-escola/
     assets/
       logo.png
       icon.png
       splash.png
 ```
 
-## O que cada arquivo customiza
+## O que cada arquivo customiza no modo demo/dev
 
-`clients/<cliente>/app.config.ts`
+`src/config/tenant/tenants/<tenant>.tenant.ts`
 
-- nome do app
-- slug/clientId
-- scheme
-- bundle identifier
-- package name
-- asset path de icon e splash
+- metadados do tenant
+- school name e slogan
+- cores
+- assets de runtime
+- feature flags
+- module config
 - api base url futura
-- flags futuras
 
-`clients/<cliente>/theme.ts`
+`src/config/tenant/tenant.registry.expo.js`
 
-- cores da marca
-- assets consumidos em runtime
-- tipografia da marca
-- textos leves de apresentacao
+- metadados minimos usados pelo Expo config
+- paths de icon e splash
+- bundle/package/scheme
 
 ## Convencoes de assets
 
 - `logo.png`: usado dentro do app
 - `icon.png`: usado pelo Expo para icone/adaptive icon
 - `splash.png`: usado pelo splash do Expo
-- novos assets de cliente devem ficar dentro do proprio diretório do cliente
-- evite colocar assets especificos de cliente dentro de `src/`
+- assets locais de demo devem ficar em `clients/<tenant>/assets`
+- tenants reais nao devem ser versionados em massa dentro do app
 
 ## Convencoes de tema
 
 - tokens globais ficam em `src/design-system/tokens/`
 - tokens semanticos do app sao compostos em `src/design-system/theme/`
-- overrides de cliente entram em `clients/<cliente>/theme.ts`
+- overrides de tenant entram em `src/config/tenant/tenants/*.tenant.ts`
 - dark mode ainda nao foi implementado, mas a estrutura usa `colorModes` para facilitar extensao futura
 
-## Arquivos que nao devem ser alterados para customizacao por cliente
+## Arquivos que nao devem ser alterados para customizacao especifica
 
 - `src/design-system/components/*`
 - `src/navigation/*`
-- `src/config/client.ts`
+- `src/config/tenant/currentTenant.ts`
 - `src/config/env.ts`
 
 Customizacoes especificas devem entrar em:
 
-- `clients/<cliente>/app.config.ts`
-- `clients/<cliente>/theme.ts`
-- `clients/<cliente>/assets/*`
+- `src/config/tenant/tenants/*.tenant.ts`
+- `src/config/tenant/tenant.registry.expo.js`
+- `clients/<tenant>/assets/*`
 
 ## Proximos passos recomendados
 
@@ -124,3 +127,4 @@ Customizacoes especificas devem entrar em:
 - conectar configuracao de ambientes a `eas.json`
 - introduzir modulos de features somente quando as primeiras telas reais existirem
 - adicionar testes de smoke para garantir que todo cliente registrado resolve tema e assets
+- mover tenants reais para fonte remota quando a estrategia de distribuicao estiver definida

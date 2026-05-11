@@ -1,49 +1,53 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { resolveExpoClientConfig } = require("./clients/expo-config");
+const {
+  resolveExpoTenantConfig,
+} = require("./src/config/tenant/tenant.registry.expo");
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   const appEnv = process.env.APP_ENV ?? "development";
-  const requestedClientId = process.env.APP_CLIENT;
-  const client = resolveExpoClientConfig(requestedClientId);
+  const requestedTenantId =
+    process.env.EXPO_PUBLIC_TENANT ?? process.env.APP_CLIENT;
+  const tenant = resolveExpoTenantConfig(requestedTenantId);
 
   return {
     ...config,
-    name: client.appName,
-    slug: client.slug,
-    scheme: client.scheme,
+    name: tenant.appName,
+    slug: tenant.slug,
+    scheme: tenant.scheme,
     version: "1.0.0",
     orientation: "portrait",
     userInterfaceStyle: "light",
     newArchEnabled: true,
-    icon: client.assets.iconPath,
+    icon: tenant.assets.iconPath,
     splash: {
-      image: client.assets.splashPath,
+      image: tenant.assets.splashPath,
       resizeMode: "contain",
-      backgroundColor: client.theme.colorModes.light.background,
+      backgroundColor: tenant.colors.background,
     },
     ios: {
       supportsTablet: true,
-      bundleIdentifier: client.bundleIdentifier,
+      bundleIdentifier: tenant.bundleIdentifier,
     },
     android: {
-      package: client.packageName,
+      package: tenant.packageName,
       adaptiveIcon: {
-        foregroundImage: client.assets.iconPath,
-        backgroundColor: client.theme.colorModes.light.background,
+        foregroundImage: tenant.assets.iconPath,
+        backgroundColor: tenant.colors.background,
       },
       edgeToEdgeEnabled: true,
       predictiveBackGestureEnabled: false,
     },
     web: {
-      favicon: client.assets.iconPath,
+      favicon: tenant.assets.iconPath,
     },
     plugins: ["expo-font"],
     extra: {
       appEnv,
-      appClient: client.clientId,
-      appClientRequested: requestedClientId ?? null,
-      appClientFallback: client.clientId !== (requestedClientId ?? "default"),
+      appTenant: tenant.id,
+      appTenantRequested: requestedTenantId ?? null,
+      appTenantFallback: tenant.id !== (requestedTenantId ?? "default"),
+      appClient: tenant.id,
     },
   };
 };
