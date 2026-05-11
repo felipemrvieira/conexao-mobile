@@ -8,4 +8,8 @@ export const mockSchoolInfo: SchoolInfo = {
   officeHours: "Seg a Sex, das 7h as 18h",
   notes:
     "Informacoes mockadas para validar a estrutura da central da escola antes da API real.",
+  coordinatorName: "Ana Luiza Barros",
+  whatsApp: "(81) 98888-1122",
+  instagram: "@escolaconexao.demo",
+  pedagogicalApproach: "Projetos investigativos com referencia BNCC e documentacao pedagogica.",
 };

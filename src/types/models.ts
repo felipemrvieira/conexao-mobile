@@ -3,6 +3,11 @@ export type Announcement = {
   title: string;
   summary: string;
   publishedAt: string;
+  category: "Institucional" | "Pedagogico" | "Evento";
+  audience: string;
+  priority: "high" | "medium" | "low";
+  author: string;
+  ctaLabel?: string;
 };
 
 export type CalendarEvent = {
@@ -10,6 +15,10 @@ export type CalendarEvent = {
   title: string;
   date: string;
   category: string;
+  location: string;
+  audience: string;
+  status: "scheduled" | "confirmed";
+  host: string;
 };
 
 export type DailyReport = {
@@ -21,6 +30,11 @@ export type DailyReport = {
   nap: string;
   mood: string;
   highlight: string;
+  arrivalTime: string;
+  departureTime: string;
+  mealStatus: string;
+  napDuration: string;
+  pedagogicalNote: string;
 };
 
 export type PedagogicalActivity = {
@@ -29,6 +43,10 @@ export type PedagogicalActivity = {
   classroom: string;
   objective: string;
   scheduledFor: string;
+  learningField: string;
+  materials: string;
+  status: "planned" | "in-progress" | "completed";
+  evidenceType: string;
 };
 
 export type GalleryAlbum = {
@@ -36,6 +54,9 @@ export type GalleryAlbum = {
   title: string;
   itemCount: number;
   publishedAt: string;
+  classroom: string;
+  visibility: string;
+  coverHighlight: string;
 };
 
 export type StudentProfile = {
@@ -44,6 +65,10 @@ export type StudentProfile = {
   age: number;
   classroom: string;
   guardianName: string;
+  birthDate: string;
+  guardianRelation: string;
+  allergies: string;
+  pickupContact: string;
 };
 
 export type SchoolInfo = {
@@ -53,4 +78,8 @@ export type SchoolInfo = {
   contactEmail: string;
   officeHours: string;
   notes: string;
+  coordinatorName: string;
+  whatsApp: string;
+  instagram: string;
+  pedagogicalApproach: string;
 };

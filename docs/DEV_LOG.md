@@ -354,6 +354,234 @@ Proximos passos:
 - decidir se o DS precisa de componentes adicionais de lista e section header
 - revisar futura estrategia de iconografia
 
+### Sessao 011 — Evolucao modular de Comunicados e Agenda
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- evoluidas as telas de `Comunicados` e `Agenda` para uma composicao mais proxima de produto
+- adicionados componentes leves de DS para cabecalhos de secao e linhas informativas
+- mantido o mesmo contrato de dados mockados
+
+Arquivos criados/alterados:
+- `src/design-system/components/SectionHeader.tsx`
+- `src/design-system/components/InfoRow.tsx`
+- `src/design-system/components/index.ts`
+- `src/screens/AnnouncementsScreen.tsx`
+- `src/screens/CalendarScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- criar componentes pequenos e reaproveitaveis em vez de um kit de lista maior
+- escolher `Comunicados` e `Agenda` como primeiras telas a se aproximarem do produto
+- manter toda a evolucao em cima dos mocks e services existentes
+
+Pendencias:
+- decidir se o DS precisa de componentes adicionais de lista
+- avaliar evolucao semelhante para `Rotina diaria`
+- revisar futura estrategia de iconografia
+
+Proximos passos:
+- decidir se o DS precisa de componentes adicionais de lista e section header
+- avaliar evolucao semelhante para `Rotina diaria`
+- revisar futura estrategia de iconografia
+
+### Sessao 012 — Evolucao modular de Rotina diaria
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- evoluida a tela de `Rotina diaria` para uma composicao mais proxima de produto
+- reaproveitados `SectionHeader` e `InfoRow` sem necessidade de novos componentes de lista
+- consolidada a decisao de manter o DS enxuto nesta etapa
+
+Arquivos criados/alterados:
+- `src/screens/DailyReportsScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- o DS atual ainda nao precisa de novos componentes de lista alem dos ja extraidos
+- `SectionHeader` e `InfoRow` cobrem o nivel atual de repeticao com boa clareza
+- a evolucao das proximas telas deve priorizar reaproveitar a base existente antes de ampliar o DS
+
+Pendencias:
+- revisar futura estrategia de iconografia
+- decidir quando algum modulo exige componente de lista mais especializado
+- avaliar refinamento visual das telas restantes
+
+Proximos passos:
+- revisar futura estrategia de iconografia
+- avaliar refinamento visual das telas restantes
+- decidir quando o DS realmente precisa de novos componentes especializados
+
+### Sessao 013 — Evolucao modular de Galeria e Perfil
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- evoluidas as telas de `Galeria` e `Perfil da crianca` para uma composicao mais proxima do produto
+- mantido o reuso de `SectionHeader` e `InfoRow`
+- reforcada a decisao de expandir o DS apenas quando houver repeticao clara
+
+Arquivos criados/alterados:
+- `src/screens/GalleryScreen.tsx`
+- `src/screens/StudentProfileScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- manter a mesma linguagem visual entre modulos para consolidar a fundacao
+- evitar novos componentes especializados enquanto o nivel atual de reuso ainda e bem atendido
+- tratar `Galeria` e `Perfil` como linhas de informacao prontas para evoluir depois
+
+Pendencias:
+- revisar futura estrategia de iconografia
+- avaliar refinamento visual de `Central da escola` e `Atividades pedagogicas`
+- decidir quando os componentes de lista precisam sair do nivel utilitario
+
+Proximos passos:
+- revisar futura estrategia de iconografia
+- avaliar refinamento visual de `Central da escola` e `Atividades pedagogicas`
+- decidir quando os componentes de lista precisam sair do nivel utilitario
+
+### Sessao 014 — Evolucao modular de Central e Pedagogia
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- evoluidas as telas de `Central da escola` e `Atividades pedagogicas`
+- consolidada uma linguagem visual comum entre os modulos principais
+- mantido o reuso do DS existente sem ampliar a superficie de componentes
+
+Arquivos criados/alterados:
+- `src/screens/SchoolInfoScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- fechar primeiro um ciclo visual coerente dos modulos principais antes de abrir novas frentes
+- manter o DS atual sem novos componentes especializados
+- usar copy estrutural para preparar a evolucao futura de cada modulo
+
+Pendencias:
+- revisar futura estrategia de iconografia
+- decidir quando os componentes de lista precisam sair do nivel utilitario
+- avaliar se a proxima iteracao deve focar em interacoes ou em dados
+
+Proximos passos:
+- revisar futura estrategia de iconografia
+- decidir quando os componentes de lista precisam sair do nivel utilitario
+- avaliar se a proxima iteracao deve focar em interacoes ou em dados
+
+### Sessao 015 — Enriquecimento de contratos e mocks
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- enriquecidos os contratos de dominio com sinais mais proximos do produto real
+- ampliados os mocks locais para representar cenarios mais criveis por modulo
+- adaptadas as telas para consumir os novos campos sem acoplar tela a regra de negocio real
+
+Arquivos criados/alterados:
+- `src/types/models.ts`
+- `src/mocks/announcements.mock.ts`
+- `src/mocks/calendar.mock.ts`
+- `src/mocks/dailyReports.mock.ts`
+- `src/mocks/pedagogicalActivities.mock.ts`
+- `src/mocks/gallery.mock.ts`
+- `src/mocks/students.mock.ts`
+- `src/mocks/schoolInfo.mock.ts`
+- `src/screens/AnnouncementsScreen.tsx`
+- `src/screens/CalendarScreen.tsx`
+- `src/screens/DailyReportsScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+- `src/screens/GalleryScreen.tsx`
+- `src/screens/StudentProfileScreen.tsx`
+- `src/screens/SchoolInfoScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- manter os services fake intactos e concentrar a evolucao nos contratos, mocks e telas
+- enriquecer os dados com contexto institucional e pedagogico sem introduzir regra definitiva de produto
+- usar campos adicionais para aproximar o shape futuro de API sem aumentar a complexidade da arquitetura
+
+Pendencias:
+- revisar futura estrategia de iconografia
+- decidir quando os componentes de lista precisam sair do nivel utilitario
+- avaliar a proxima rodada de interacoes sobre os dados enriquecidos
+
+Proximos passos:
+- adicionar interacoes simples sobre os dados enriquecidos
+- avaliar filtros locais, selecao e acoes por item nos modulos mais maduros
+- revisar quando vale introduzir contratos de erro e estados mais proximos da API real
+
+### Sessao 016 — Interacoes locais sobre dados mockados
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- adicionados filtros e selecao local em `Comunicados`, `Agenda` e `Rotina diaria`
+- adaptado o `Card` para suportar selecao visual sem criar um componente novo
+- mantida toda a interacao no escopo local da tela, sem estado global nem backend
+
+Arquivos criados/alterados:
+- `src/design-system/components/Card.tsx`
+- `src/screens/AnnouncementsScreen.tsx`
+- `src/screens/CalendarScreen.tsx`
+- `src/screens/DailyReportsScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- priorizar interacoes locais nos modulos mais maduros antes de espalhar estados interativos por toda a app
+- evoluir o `Card` existente em vez de introduzir mais uma abstracao de item selecionavel
+- manter os filtros simples e declarativos, alinhados ao nivel atual de mock e demonstracao
+
+Pendencias:
+- decidir se outras telas ja precisam de filtros ou acoes locais
+- revisar futura estrategia de iconografia
+- avaliar quando faz sentido introduzir contratos de erro mais proximos da API real
+
+Proximos passos:
+- expandir interacoes para `Galeria`, `Perfil da crianca` ou `Atividades pedagogicas` se houver ganho real
+- avaliar componentes leves de filtro quando a repeticao justificar
+- revisar a transicao futura de estado local para dados remotos
+
+### Sessao 017 — Expansao das interacoes locais
+
+Data: 2026-05-11
+Status: concluida
+Resumo:
+- expandidas as interacoes locais para `Galeria`, `Perfil da crianca` e `Atividades pedagogicas`
+- mantido o mesmo padrao de filtro simples e selecao do item destacado
+- consolidado o uso do `Card` como superficie selecionavel nos modulos mockados
+
+Arquivos criados/alterados:
+- `src/screens/GalleryScreen.tsx`
+- `src/screens/StudentProfileScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- manter filtros locais declarativos e curtos, sem extrair componente compartilhado ainda
+- usar os valores reais dos mocks como fonte dos filtros desta etapa
+- preservar a navegacao simples e concentrar a evolucao nas telas modulares
+
+Pendencias:
+- avaliar se `Central da escola` tambem precisa de interacoes locais
+- revisar futura estrategia de iconografia
+- decidir quando vale extrair um componente leve de filtros
+
+Proximos passos:
+- revisar se os filtros locais ja justificam um componente compartilhado
+- avaliar a proxima camada de interacao por acao de item
+- preparar a transicao futura desses estados para dados remotos
+
 ## Backlog tecnico
 
 ### A fazer
@@ -380,6 +608,13 @@ Proximos passos:
 - hook utilitario de carga assicrona
 - home refinada estruturalmente
 - tabs com estados visuais enriquecidos
+- telas modulares com composicao mais proxima do produto
+- rotina diaria com composicao mais proxima do produto
+- galeria e perfil com composicao mais proxima do produto
+- central e pedagogia com composicao mais proxima do produto
+- contratos e mocks mais proximos do produto real
+- interacoes locais nos modulos mais maduros
+- interacoes locais expandidas para galeria, perfil e pedagogia
 
 ### Concluido
 
@@ -395,6 +630,13 @@ Proximos passos:
 - consolidacao da camada assicrona basica
 - dashboard inicial da Home
 - tabs com badges e icones tipograficos
+- componentes DS de section header e info row
+- decisao de manter o DS enxuto nesta etapa
+- reuso consistente de section header e info row
+- linguagem visual coerente entre os modulos principais
+- enriquecimento inicial dos contratos e mocks dos modulos
+- filtros e selecao local em comunicados, agenda e rotina diaria
+- filtros e selecao local em galeria, perfil da crianca e atividades pedagogicas
 
 ## Notas para proximas sessoes
 

@@ -178,6 +178,7 @@ Estrutura de navegacao atual:
 2. arquivos em `src/services/` expõem contratos assíncronos
 3. telas consomem os services, não os mocks diretamente
 4. isso permite trocar mocks por HTTP depois sem quebrar a interface da tela
+5. os contratos locais ja incluem campos institucionais e pedagogicos mais ricos para reduzir retrabalho na futura API
 
 ## Convenções de mudança
 
@@ -217,6 +218,13 @@ Riscos conhecidos:
 - cargas assicronas agora compartilham um hook utilitario simples
 - a Home ja foi refinada visualmente, mas ainda nao representa layout final de produto
 - badges das tabs ainda sao estaticos e representam agrupamento estrutural, nao dados reais
+- `Comunicados` e `Agenda` ja usam composicao mais proxima de produto, mas ainda com mocks locais
+- `Rotina diaria` tambem ja foi evoluida para uma composicao de produto inicial
+- `Galeria` e `Perfil da crianca` agora seguem a mesma linha de composicao de produto inicial
+- `Central da escola` e `Atividades pedagogicas` agora tambem seguem a mesma linha de composicao inicial
+- contratos e mocks dos modulos ja incluem metadados de publico, prioridade, status, contexto pedagogico e contato institucional
+- `Comunicados`, `Agenda` e `Rotina diaria` agora possuem filtros ou selecao local para validar interacoes sem backend
+- `Galeria`, `Perfil da crianca` e `Atividades pedagogicas` agora seguem o mesmo padrao de interacao local
 
 ## Troubleshooting rapido
 
