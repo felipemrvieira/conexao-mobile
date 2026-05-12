@@ -173,64 +173,62 @@ function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
 function getHeaderMeta(routeName: string) {
   if (routeName === "Home") {
     return {
-      title: "Inicio",
-      subtitle: "Fundacao white-label para escolas",
-      contextLabel: "App",
+      variant: "home" as const,
     };
   }
 
   if (routeName === "Announcements") {
     return {
+      variant: "detail" as const,
       title: "Comunicados",
       subtitle: "Avisos e recados da escola",
-      contextLabel: "Avisos",
     };
   }
 
   if (routeName === "Calendar") {
     return {
+      variant: "detail" as const,
       title: "Agenda",
       subtitle: "Eventos e compromissos",
-      contextLabel: "Agenda",
     };
   }
 
   if (routeName === "DailyReports") {
     return {
+      variant: "detail" as const,
       title: "Rotina diaria",
       subtitle: "Registros do dia da crianca",
-      contextLabel: "Rotina",
     };
   }
 
   if (routeName === "PedagogicalActivities") {
     return {
+      variant: "detail" as const,
       title: "Atividades pedagogicas",
       subtitle: "Planejamento e evidencias",
-      contextLabel: "Escola",
     };
   }
 
   if (routeName === "Gallery") {
     return {
+      variant: "detail" as const,
       title: "Galeria",
       subtitle: "Registros visuais da escola",
-      contextLabel: "Escola",
     };
   }
 
   if (routeName === "StudentProfile") {
     return {
+      variant: "detail" as const,
       title: "Perfil da crianca",
       subtitle: "Cadastro e acompanhamento",
-      contextLabel: "Escola",
     };
   }
 
   return {
+    variant: "detail" as const,
     title: "Central da escola",
     subtitle: "Informacoes institucionais",
-    contextLabel: "Escola",
   };
 }
 
@@ -249,9 +247,9 @@ function getSharedStackScreenOptions(theme: ReturnType<typeof useTheme>) {
 
       return (
         <AppTopBar
+          variant={meta.variant}
           title={meta.title}
           subtitle={meta.subtitle}
-          contextLabel={meta.contextLabel}
           canGoBack={Boolean(back)}
           onBackPress={navigation.goBack}
         />

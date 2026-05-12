@@ -9,6 +9,7 @@ import {
   Button,
   Card,
   ErrorState,
+  HomeEditorialHeader,
   LoadingState,
   Screen,
   ShortcutTile,
@@ -159,32 +160,11 @@ export function HomeScreen() {
           gap: theme.spacing.xl,
         }}
       >
-        <View className="relative overflow-hidden pb-4 pt-2">
-          <View
-            className="absolute right-[-16] top-[-12] opacity-10"
-            style={{ transform: [{ rotate: "8deg" }] }}
-          >
-            <Ionicons name="sparkles" size={176} color={theme.colors.primary} />
-          </View>
-
-          <View className="gap-1">
-            <Text variant="label" color="primary">
-              {`${getGreeting()} • ${env.appEnv}`}
-            </Text>
-            <Text
-              variant="display"
-              style={{
-                maxWidth: 240,
-                color: theme.colors.primary,
-              }}
-            >
-              {`Ola, ${familyGreetingName}!`}
-            </Text>
-            <Text color="mutedText">
-              {currentTenant.slogan}
-            </Text>
-          </View>
-        </View>
+        <HomeEditorialHeader
+          eyebrow={`${getGreeting()} • ${env.appEnv}`}
+          title={`Ola, ${familyGreetingName}!`}
+          description={currentTenant.slogan}
+        />
 
         <View className="flex-row flex-wrap gap-4">
           {shortcuts

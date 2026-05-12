@@ -6,6 +6,7 @@ export { EditorialActionCard } from "./EditorialActionCard";
 export { EditorialPoster } from "./EditorialPoster";
 export { EmptyState } from "./EmptyState";
 export { ErrorState } from "./ErrorState";
+export { HomeEditorialHeader } from "./HomeEditorialHeader";
 export { IconDetailRow } from "./IconDetailRow";
 export { InfoRow } from "./InfoRow";
 export { LoadingState } from "./LoadingState";
