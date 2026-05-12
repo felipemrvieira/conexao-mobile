@@ -1,12 +1,12 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { ScrollView } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import {
   Box,
   Button,
   Card,
   EmptyState,
   ErrorState,
-  InfoRow,
   LoadingState,
   Screen,
   SectionHeader,
@@ -15,6 +15,107 @@ import {
 import { useTheme } from "../design-system/theme";
 import { useAsyncData } from "../hooks/useAsyncData";
 import { getStudents } from "../services/students.service";
+import type { StudentProfile } from "../types/models";
+
+function getAccentColors(
+  accent: StudentProfile["avatarAccent"],
+  theme: ReturnType<typeof useTheme>,
+) {
+  if (accent === "blue") {
+    return {
+      outer: theme.colors.secondary,
+      inner: "rgba(111,247,246,0.28)",
+    };
+  }
+
+  if (accent === "orange") {
+    return {
+      outer: "#cda721",
+      inner: "rgba(255,218,214,0.7)",
+    };
+  }
+
+  return {
+    outer: theme.colors.primary,
+    inner: "rgba(255,224,135,0.75)",
+  };
+}
+
+function formatBirthDate(value: string) {
+  return new Date(value).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+function ActionStrip({
+  title,
+  description,
+  tone = "primary",
+  icon,
+}: {
+  title: string;
+  description: string;
+  tone?: "primary" | "secondary";
+  icon: keyof typeof Ionicons.glyphMap;
+}) {
+  const theme = useTheme();
+  const backgroundColor =
+    tone === "secondary" ? theme.colors.secondary : theme.colors.primary;
+
+  return (
+    <Pressable>
+      {({ pressed }) => (
+        <Box
+          radius="xl"
+          style={{
+            flex: 1,
+            backgroundColor,
+            paddingHorizontal: theme.spacing.xl,
+            paddingVertical: theme.spacing.xl,
+            opacity: pressed ? 0.82 : 1,
+            ...theme.shadows.card,
+          }}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: theme.spacing.md,
+            }}
+          >
+            <Box gap="xs" style={{ flex: 1 }}>
+              <Text variant="headline" style={{ color: theme.colors.buttonText }}>
+                {title}
+              </Text>
+              <Text style={{ color: "rgba(255,255,255,0.82)" }}>
+                {description}
+              </Text>
+            </Box>
+            <Box
+              radius="pill"
+              style={{
+                width: 48,
+                height: 48,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "rgba(255,255,255,0.18)",
+              }}
+            >
+              <Ionicons
+                name={icon}
+                size={24}
+                color={theme.colors.buttonText}
+              />
+            </Box>
+          </View>
+        </Box>
+      )}
+    </Pressable>
+  );
+}
 
 export function StudentProfileScreen() {
   const theme = useTheme();
@@ -31,6 +132,9 @@ export function StudentProfileScreen() {
       : items.filter((item) => item.classroom === classroomFilter);
   const selectedStudent =
     filteredItems.find((item) => item.id === selectedStudentId) ?? filteredItems[0];
+  const accent = selectedStudent
+    ? getAccentColors(selectedStudent.avatarAccent, theme)
+    : null;
 
   return (
     <Screen padded={false}>
@@ -38,7 +142,7 @@ export function StudentProfileScreen() {
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
           paddingVertical: theme.spacing.lg,
-          gap: theme.spacing.lg,
+          gap: theme.spacing.xl,
         }}
       >
         <Card
@@ -50,7 +154,7 @@ export function StudentProfileScreen() {
           <SectionHeader
             eyebrow="Acompanhamento individual"
             title="Perfil da crianca"
-            description="Estrutura inicial para consolidar dados da crianca, da turma e da familia."
+            description="Informacoes essenciais da crianca, da familia e dos acessos institucionais."
           />
           <ScrollView
             horizontal
@@ -73,7 +177,7 @@ export function StudentProfileScreen() {
               onPress={() => setClassroomFilter("Infantil 5")}
             />
           </ScrollView>
-          <Box style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+          <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
             <Box
               style={{ flex: 1 }}
               padding="md"
@@ -100,7 +204,7 @@ export function StudentProfileScreen() {
                 {loading || !selectedStudent ? "--" : selectedStudent.classroom}
               </Text>
             </Box>
-          </Box>
+          </View>
         </Card>
 
         {loading ? (
@@ -118,23 +222,275 @@ export function StudentProfileScreen() {
           />
         ) : (
           <>
-            <Card>
-              <SectionHeader
-                eyebrow="Perfil em destaque"
-                title={selectedStudent.name}
-                description="Resumo inicial para evoluir depois para historico, saude, documentos e desenvolvimento."
-              />
-              <InfoRow label="Idade" value={`${selectedStudent.age} anos`} />
-              <InfoRow label="Nascimento" value={selectedStudent.birthDate} />
-              <InfoRow label="Turma" value={selectedStudent.classroom} />
-              <InfoRow label="Responsavel" value={selectedStudent.guardianName} />
-              <InfoRow label="Vinculo" value={selectedStudent.guardianRelation} />
-            </Card>
+            <View style={{ alignItems: "center", gap: theme.spacing.lg }}>
+              <Box
+                radius="pill"
+                style={{
+                  width: 164,
+                  height: 164,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: accent?.outer,
+                  padding: 6,
+                  ...theme.shadows.card,
+                }}
+              >
+                <Box
+                  radius="pill"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderWidth: 4,
+                    borderColor: theme.colors.buttonText,
+                    backgroundColor: accent?.inner,
+                  }}
+                >
+                  <Ionicons
+                    name="happy"
+                    size={72}
+                    color={theme.colors.primary}
+                  />
+                </Box>
+                <Pressable
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    right: 0,
+                  }}
+                >
+                  {({ pressed }) => (
+                    <Box
+                      radius="pill"
+                      style={{
+                        width: 48,
+                        height: 48,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        backgroundColor: theme.colors.primary,
+                        borderWidth: 4,
+                        borderColor: theme.colors.buttonText,
+                        opacity: pressed ? 0.8 : 1,
+                      }}
+                    >
+                      <Ionicons
+                        name="swap-horizontal"
+                        size={20}
+                        color={theme.colors.buttonText}
+                      />
+                    </Box>
+                  )}
+                </Pressable>
+              </Box>
+
+              <Box gap="sm" style={{ alignItems: "center" }}>
+                <Text variant="display" align="center">
+                  {selectedStudent.name}
+                </Text>
+                <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+                  <Box
+                    backgroundColor="background"
+                    radius="pill"
+                    style={{ paddingHorizontal: theme.spacing.lg, paddingVertical: theme.spacing.sm }}
+                  >
+                    <Text variant="label" color="primary">
+                      {selectedStudent.age} anos
+                    </Text>
+                  </Box>
+                  <Box
+                    backgroundColor="surface"
+                    radius="pill"
+                    style={{
+                      paddingHorizontal: theme.spacing.lg,
+                      paddingVertical: theme.spacing.sm,
+                      borderWidth: 1,
+                      borderColor: theme.colors.secondary,
+                    }}
+                  >
+                    <Text variant="label" color="secondary">
+                      {selectedStudent.classroom}
+                    </Text>
+                  </Box>
+                </View>
+              </Box>
+            </View>
+
+            <View style={{ gap: theme.spacing.lg }}>
+              <Card
+                style={{
+                  borderColor: "#cda721",
+                  borderWidth: 2,
+                }}
+              >
+                <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+                  <Box
+                    style={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 999,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      backgroundColor: "#cda721",
+                    }}
+                  >
+                    <Ionicons name="warning" size={20} color={theme.colors.buttonText} />
+                  </Box>
+                  <Text variant="headline">Saude</Text>
+                </View>
+                <Box
+                  radius="xl"
+                  style={{
+                    padding: theme.spacing.lg,
+                    backgroundColor: "rgba(255,224,135,0.34)",
+                    borderLeftWidth: 4,
+                    borderLeftColor: "#cda721",
+                  }}
+                  gap="xs"
+                >
+                  <Text variant="headline">{selectedStudent.allergies}</Text>
+                  <Text color="mutedText">
+                    Informacao sensivel apresentada com destaque para apoiar a rotina da equipe e a seguranca da crianca.
+                  </Text>
+                </Box>
+              </Card>
+
+              <View style={{ gap: theme.spacing.lg }}>
+                <Card>
+                  <SectionHeader
+                    eyebrow="Familia"
+                    title="Responsaveis"
+                    description="Contatos principais da crianca para acompanhamento e rotina escolar."
+                  />
+                  <Box gap="sm">
+                    {selectedStudent.guardians.map((guardian, index) => (
+                      <Box
+                        key={`${guardian.name}-${index}`}
+                        radius="xl"
+                        backgroundColor="background"
+                        style={{
+                          padding: theme.spacing.md,
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: theme.spacing.md,
+                        }}
+                      >
+                        <Box
+                          radius="pill"
+                          style={{
+                            width: 40,
+                            height: 40,
+                            alignItems: "center",
+                            justifyContent: "center",
+                            backgroundColor:
+                              index % 2 === 0
+                                ? "rgba(111,247,246,0.36)"
+                                : "rgba(255,218,214,0.5)",
+                          }}
+                        >
+                          <Ionicons
+                            name="person"
+                            size={20}
+                            color={
+                              index % 2 === 0
+                                ? theme.colors.secondary
+                                : theme.colors.primary
+                            }
+                          />
+                        </Box>
+                        <Box gap="xs" style={{ flex: 1 }}>
+                          <Text variant="label">{guardian.name}</Text>
+                          <Text color="mutedText">
+                            {guardian.relation} • {guardian.phone}
+                          </Text>
+                        </Box>
+                      </Box>
+                    ))}
+                  </Box>
+                </Card>
+
+                <Card>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: theme.spacing.md,
+                    }}
+                  >
+                    <SectionHeader
+                      eyebrow="Acesso"
+                      title="Autorizacao de saida"
+                      description="Pessoas e servicos autorizados a retirar a crianca."
+                    />
+                    <Text variant="label" color="secondary">
+                      Gerenciar
+                    </Text>
+                  </View>
+                  <Box gap="sm">
+                    {selectedStudent.authorizedPickupContacts.map((contact, index) => (
+                      <Box
+                        key={`${contact.name}-${index}`}
+                        radius="xl"
+                        backgroundColor="surface"
+                        borderColor="border"
+                        borderWidth={1}
+                        style={{
+                          padding: theme.spacing.md,
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: theme.spacing.md,
+                        }}
+                      >
+                        <Box
+                          radius="xl"
+                          style={{
+                            width: 48,
+                            height: 48,
+                            alignItems: "center",
+                            justifyContent: "center",
+                            backgroundColor: "rgba(111,247,246,0.22)",
+                          }}
+                        >
+                          <Ionicons
+                            name={
+                              contact.type === "transport" ? "car" : "people"
+                            }
+                            size={22}
+                            color={theme.colors.secondary}
+                          />
+                        </Box>
+                        <Box gap="xs" style={{ flex: 1 }}>
+                          <Text variant="label">{contact.name}</Text>
+                          <Text color="mutedText">{contact.relation}</Text>
+                        </Box>
+                      </Box>
+                    ))}
+                  </Box>
+                </Card>
+              </View>
+
+              <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
+                <ActionStrip
+                  title="Documentacao"
+                  description={selectedStudent.documentsSummary}
+                  icon="document-text"
+                />
+              </View>
+              <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
+                <ActionStrip
+                  title="Historico academico"
+                  description={selectedStudent.academicSummary}
+                  tone="secondary"
+                  icon="book"
+                />
+              </View>
+            </View>
 
             <SectionHeader
               eyebrow="Cadastros"
               title="Linha de perfis"
-              description="Base pronta para ganhar multiplas criancas, segmentos e consolidacao familiar."
+              description="Toque em um perfil para atualizar o contexto principal da tela."
             />
 
             {filteredItems.map((item) => (
@@ -143,14 +499,29 @@ export function StudentProfileScreen() {
                 onPress={() => setSelectedStudentId(item.id)}
                 active={selectedStudent.id === item.id}
               >
-                <Text variant="headline">{item.name}</Text>
-                <InfoRow label="Idade" value={`${item.age} anos`} />
-                <InfoRow label="Nascimento" value={item.birthDate} />
-                <InfoRow label="Turma" value={item.classroom} />
-                <InfoRow label="Responsavel" value={item.guardianName} />
-                <InfoRow label="Vinculo" value={item.guardianRelation} />
-                <InfoRow label="Alergias" value={item.allergies} />
-                <InfoRow label="Saida autorizada" value={item.pickupContact} />
+                <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+                  <Box
+                    radius="pill"
+                    style={{
+                      width: 56,
+                      height: 56,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      backgroundColor:
+                        item.avatarAccent === "blue"
+                          ? "rgba(111,247,246,0.36)"
+                          : "rgba(255,224,135,0.58)",
+                    }}
+                  >
+                    <Ionicons name="happy" size={26} color={theme.colors.primary} />
+                  </Box>
+                  <Box gap="xs" style={{ flex: 1 }}>
+                    <Text variant="headline">{item.name}</Text>
+                    <Text color="mutedText">
+                      {item.classroom} • {item.age} anos • {item.guardianName}
+                    </Text>
+                  </Box>
+                </View>
               </Card>
             ))}
           </>

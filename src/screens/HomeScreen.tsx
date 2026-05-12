@@ -1,6 +1,7 @@
-import { Pressable, ScrollView, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Pressable, ScrollView, View } from "react-native";
 import { currentTenant } from "../config/tenant/currentTenant";
 import { env } from "../config/env";
 import {
@@ -29,16 +30,28 @@ type HomeState = {
 
 const moduleLabels = {
   home: "Inicio",
-  announcements: "Comunicados",
+  announcements: "Mensagens",
   calendar: "Agenda",
-  dailyReports: "Rotina diaria",
+  dailyReports: "Rotina",
   pedagogicalActivities: "Atividades",
-  gallery: "Galeria",
+  gallery: "Fotos",
   messages: "Mensagens",
   notifications: "Notificacoes",
-  studentProfile: "Perfil da crianca",
-  schoolInfo: "Central da escola",
+  studentProfile: "Perfil",
+  schoolInfo: "Escola",
 } as const;
+
+const moduleIcons: Partial<
+  Record<keyof typeof moduleLabels, keyof typeof Ionicons.glyphMap>
+> = {
+  announcements: "chatbubble-ellipses",
+  calendar: "calendar",
+  dailyReports: "restaurant",
+  gallery: "images",
+  pedagogicalActivities: "sparkles",
+  studentProfile: "person-circle",
+  schoolInfo: "school",
+};
 
 const moduleRoutes: Partial<
   Record<keyof typeof moduleLabels, keyof HomeStackParamList>
@@ -52,70 +65,118 @@ const moduleRoutes: Partial<
 function getGreeting() {
   const hour = new Date().getHours();
 
-  if (hour < 12) {
-    return "Bom dia";
-  }
-
-  if (hour < 18) {
-    return "Boa tarde";
-  }
-
+  if (hour < 12) return "Bom dia";
+  if (hour < 18) return "Boa tarde";
   return "Boa noite";
 }
 
-function formatLongDate(value: string) {
-  return new Date(value).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "short",
-  });
+function formatTimeAgo(value: string) {
+  const now = Date.now();
+  const published = new Date(value).getTime();
+  const diffHours = Math.max(1, Math.round((now - published) / (1000 * 60 * 60)));
+
+  if (diffHours < 24) {
+    return `Postado ha ${diffHours}h`;
+  }
+
+  const diffDays = Math.round(diffHours / 24);
+  return `Postado ha ${diffDays} dia${diffDays > 1 ? "s" : ""}`;
 }
 
-function formatDateTime(value: string) {
+function formatEventDate(value: string) {
   return new Date(value).toLocaleString("pt-BR", {
     day: "2-digit",
-    month: "2-digit",
+    month: "short",
     hour: "2-digit",
     minute: "2-digit",
   });
 }
 
-function HomeMetric({
+function ShortcutCard({
   label,
-  value,
+  icon,
+  accent,
+  onPress,
 }: {
   label: string;
-  value: string | number;
+  icon: keyof typeof Ionicons.glyphMap;
+  accent: string;
+  onPress?: () => void;
 }) {
+  const theme = useTheme();
+
   return (
-    <Box
-      style={{ flex: 1 }}
-      padding="md"
-      radius="lg"
-      backgroundColor="background"
-      borderColor="border"
-      borderWidth={1}
-      gap="xs"
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      className="w-[48%]"
     >
-      <Text variant="label" color="mutedText">
-        {label}
-      </Text>
-      <Text variant="headline">{value}</Text>
-    </Box>
+      {({ pressed }) => (
+        <Card
+          style={{
+            borderRadius: 32,
+            opacity: pressed ? 0.88 : 1,
+            alignItems: "center",
+            justifyContent: "center",
+            paddingVertical: theme.spacing.xl,
+            paddingHorizontal: theme.spacing.md,
+            gap: theme.spacing.sm,
+          }}
+        >
+          <View
+            className="h-14 w-14 items-center justify-center rounded-full"
+            style={{ backgroundColor: accent }}
+          >
+            <Ionicons name={icon} size={28} color={theme.colors.primary} />
+          </View>
+          <Text variant="label" align="center">
+            {label}
+          </Text>
+        </Card>
+      )}
+    </Pressable>
   );
 }
 
-function SectionHeader({
-  title,
-  description,
+function RoutineMetric({
+  label,
+  value,
+  icon,
+  accent,
 }: {
-  title: string;
-  description: string;
+  label: string;
+  value: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  accent: string;
 }) {
+  const theme = useTheme();
+
   return (
-    <Box gap="xs">
-      <Text variant="headline">{title}</Text>
-      <Text color="mutedText">{description}</Text>
-    </Box>
+    <View
+      className="min-w-[180px] flex-1 flex-row items-center gap-4 rounded-[24px]"
+      style={{
+        backgroundColor: "#f3ecf3",
+        paddingHorizontal: theme.spacing.lg,
+        paddingVertical: theme.spacing.lg,
+      }}
+    >
+      <View
+        className="h-12 w-12 items-center justify-center rounded-full"
+        style={{ backgroundColor: accent }}
+      >
+        <Ionicons name={icon} size={22} color={theme.colors.primary} />
+      </View>
+      <View className="flex-1">
+        <Text
+          variant="label"
+          color="mutedText"
+          style={{ textTransform: "uppercase" }}
+        >
+          {label}
+        </Text>
+        <Text variant="headline">{value}</Text>
+      </View>
+    </View>
   );
 }
 
@@ -149,8 +210,11 @@ export function HomeScreen() {
   const enabledModules = Object.entries(currentTenant.featureFlags)
     .filter(([, enabled]) => enabled)
     .map(([key]) => key as keyof typeof moduleLabels);
-  const directModules = enabledModules.filter((moduleKey) => moduleRoutes[moduleKey]);
-  const upcomingModules = enabledModules.filter((moduleKey) => !moduleRoutes[moduleKey]);
+
+  const directModules = enabledModules
+    .filter((moduleKey) => moduleRoutes[moduleKey] && moduleIcons[moduleKey])
+    .slice(0, 4);
+
   const nextEvent = data.events[0];
   const latestAnnouncement = data.announcements[0];
   const latestReport = data.reports[0];
@@ -158,50 +222,51 @@ export function HomeScreen() {
   return (
     <Screen padded={false}>
       <ScrollView
+        className="flex-1"
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
-          paddingVertical: theme.spacing.lg,
+          paddingTop: theme.spacing.lg,
+          paddingBottom: theme.spacing["3xl"],
           gap: theme.spacing.xl,
         }}
       >
-        <Box
-          backgroundColor="primary"
-          radius="xl"
-          padding="xl"
-          gap="lg"
-          style={theme.shadows.card}
-        >
-          <Logo width={168} height={68} />
-          <Box gap="xs">
-            <Text variant="label" style={{ color: theme.colors.buttonText }}>
-              {env.appEnv} • {currentTenant.id}
+        <View className="relative overflow-hidden">
+          <View className="absolute right-0 top-0 opacity-10">
+            <Ionicons name="sparkles" size={160} color={theme.colors.primary} />
+          </View>
+
+          <View className="gap-1">
+            <Text variant="label" color="primary">
+              {getGreeting()} • {env.appEnv}
             </Text>
-            <Text
-              variant="display"
-              style={{ color: theme.colors.buttonText }}
-            >
-              {getGreeting()}, familias
-            </Text>
-            <Text style={{ color: "rgba(255,255,255,0.82)" }}>
+            <Text variant="display">{`Ola, familias`}</Text>
+            <Text color="mutedText">
               {currentTenant.schoolName} • {currentTenant.slogan}
             </Text>
-          </Box>
-
-          <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
-            <HomeMetric
-              label="Comunicados"
-              value={loading ? "..." : data.announcements.length}
-            />
-            <HomeMetric
-              label="Eventos"
-              value={loading ? "..." : data.events.length}
-            />
-            <HomeMetric
-              label="Rotinas"
-              value={loading ? "..." : data.reports.length}
-            />
           </View>
-        </Box>
+        </View>
+
+        <View className="flex-row flex-wrap gap-4">
+          {directModules.map((moduleKey, index) => {
+            const route = moduleRoutes[moduleKey];
+            const icon = moduleIcons[moduleKey];
+            const accents = ["#d7baff", "#6ff7f6", "#ffe087", "#ffdad6"] as const;
+
+            if (!route || !icon) {
+              return null;
+            }
+
+            return (
+              <ShortcutCard
+                key={moduleKey}
+                label={moduleLabels[moduleKey]}
+                icon={icon}
+                accent={accents[index % accents.length]}
+                onPress={() => navigation.navigate(route)}
+              />
+            );
+          })}
+        </View>
 
         {loading ? (
           <LoadingState message="Carregando dados mockados..." />
@@ -212,291 +277,146 @@ export function HomeScreen() {
             onRetry={() => void loadHomeData()}
           />
         ) : (
-          <>
-            <Card>
-              <SectionHeader
-                title="Acessos principais"
-                description="Modulos ja habilitados para navegacao nesta fundacao."
-              />
-              <View
+          <View className="gap-6">
+            {latestAnnouncement ? (
+              <Card
                 style={{
-                  flexDirection: "row",
-                  flexWrap: "wrap",
-                  gap: theme.spacing.sm,
+                  borderRadius: 40,
+                  padding: theme.spacing.xl,
+                  gap: theme.spacing.lg,
                 }}
               >
-                {directModules.map((moduleKey) => {
-                  const route = moduleRoutes[moduleKey];
-
-                  return (
-                    <Pressable
-                      key={moduleKey}
-                      onPress={() => {
-                        if (route) {
-                          navigation.navigate(route);
-                        }
-                      }}
-                    >
-                      {({ pressed }) => (
-                        <Box
-                          padding="md"
-                          radius="lg"
-                          backgroundColor="background"
-                          borderColor="border"
-                          borderWidth={1}
-                          style={{
-                            minWidth: 150,
-                            opacity: pressed ? 0.72 : 1,
-                          }}
-                          gap="xs"
-                        >
-                          <Text variant="label" color="primary">
-                            {moduleLabels[moduleKey]}
-                          </Text>
-                          <Text color="mutedText">
-                            Abrir modulo demonstrativo
-                          </Text>
-                        </Box>
-                      )}
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              {upcomingModules.length > 0 ? (
-                <Box gap="sm">
-                  <Text variant="label" color="secondary">
-                    Em breve
+                <View className="flex-row items-center gap-2">
+                  <Ionicons
+                    name="megaphone"
+                    size={18}
+                    color={theme.colors.primary}
+                  />
+                  <Text variant="label" color="primary">
+                    Comunicado oficial
                   </Text>
-                  <View
+                </View>
+
+                <View className="gap-3">
+                  <Text variant="headline">{latestAnnouncement.title}</Text>
+                  <Text color="mutedText">{latestAnnouncement.summary}</Text>
+                </View>
+
+                <View
+                  className="flex-row items-center justify-between"
+                  style={{
+                    borderTopWidth: 1,
+                    borderTopColor: theme.colors.border,
+                    paddingTop: theme.spacing.md,
+                  }}
+                >
+                  <Text color="mutedText">
+                    {formatTimeAgo(latestAnnouncement.publishedAt)}
+                  </Text>
+                  <Button
+                    title="Ver mais"
+                    variant="primary"
+                    onPress={() => navigation.navigate("Announcements")}
+                  />
+                </View>
+              </Card>
+            ) : null}
+
+            {nextEvent ? (
+              <Card
+                style={{
+                  borderRadius: 40,
+                  padding: theme.spacing.xl,
+                  backgroundColor: "#6ff7f6",
+                  borderColor: "#6ff7f6",
+                  gap: theme.spacing.lg,
+                }}
+              >
+                <View className="flex-row items-center justify-between">
+                  <Box
+                    radius="pill"
                     style={{
-                      flexDirection: "row",
-                      flexWrap: "wrap",
-                      gap: theme.spacing.sm,
+                      backgroundColor: "rgba(255,255,255,0.42)",
+                      paddingHorizontal: theme.spacing.md,
+                      paddingVertical: theme.spacing.xs,
                     }}
                   >
-                    {upcomingModules.map((moduleKey) => (
-                      <Box
-                        key={moduleKey}
-                        padding="sm"
-                        radius="pill"
-                        backgroundColor="background"
-                        borderColor="border"
-                        borderWidth={1}
-                        style={{ opacity: 0.6 }}
-                      >
-                        <Text variant="label" color="mutedText">
-                          {moduleLabels[moduleKey]}
-                        </Text>
-                      </Box>
-                    ))}
+                    <Text variant="label">Evento</Text>
+                  </Box>
+                  <Ionicons name="calendar" size={20} color={theme.colors.primary} />
+                </View>
+
+                <View className="gap-2">
+                  <Text variant="headline">{nextEvent.title}</Text>
+                  <Text color="mutedText">{nextEvent.category}</Text>
+                </View>
+
+                <View className="gap-2">
+                  <View className="flex-row items-center gap-2">
+                    <Ionicons
+                      name="calendar-outline"
+                      size={18}
+                      color={theme.colors.primary}
+                    />
+                    <Text>{formatEventDate(nextEvent.date)}</Text>
                   </View>
-                </Box>
-              ) : null}
-            </Card>
-
-            <Card>
-              <SectionHeader
-                title="Visao do dia"
-                description="Resumo curto para validar a estrutura de dashboard inicial."
-              />
-              <View style={{ gap: theme.spacing.md }}>
-                <Box
-                  padding="md"
-                  radius="lg"
-                  backgroundColor="background"
-                  borderColor="border"
-                  borderWidth={1}
-                  gap="xs"
-                >
-                  <Text variant="label" color="secondary">
-                    Proximo evento
-                  </Text>
-                  {nextEvent ? (
-                    <>
-                      <Text variant="headline">{nextEvent.title}</Text>
-                      <Text color="mutedText">
-                        {nextEvent.category} • {formatDateTime(nextEvent.date)}
-                      </Text>
-                    </>
-                  ) : (
-                    <Text color="mutedText">Nenhum evento previsto.</Text>
-                  )}
-                </Box>
-
-                <Box
-                  padding="md"
-                  radius="lg"
-                  backgroundColor="background"
-                  borderColor="border"
-                  borderWidth={1}
-                  gap="xs"
-                >
-                  <Text variant="label" color="secondary">
-                    Ultimo comunicado
-                  </Text>
-                  {latestAnnouncement ? (
-                    <>
-                      <Text variant="headline">{latestAnnouncement.title}</Text>
-                      <Text color="mutedText">
-                        {latestAnnouncement.summary}
-                      </Text>
-                    </>
-                  ) : (
-                    <Text color="mutedText">Nenhum comunicado recente.</Text>
-                  )}
-                </Box>
-              </View>
-            </Card>
-
-            <Card>
-              <SectionHeader
-                title="Comunicacao com familias"
-                description="Resumo do fluxo de comunicacao institucional."
-              />
-              <Box gap="md">
-                {data.announcements.map((announcement) => (
-                  <Box
-                    key={announcement.id}
-                    gap="xs"
-                    padding="md"
-                    radius="lg"
-                    backgroundColor="background"
-                    borderColor="border"
-                    borderWidth={1}
-                  >
-                    <Text variant="label" color="secondary">
-                      {formatLongDate(announcement.publishedAt)}
-                    </Text>
-                    <Text variant="label">{announcement.title}</Text>
-                    <Text color="mutedText">{announcement.summary}</Text>
-                  </Box>
-                ))}
-              </Box>
-              <Button
-                title="Ver comunicados"
-                variant="ghost"
-                onPress={() => navigation.navigate("Announcements")}
-              />
-            </Card>
-
-            <Card>
-              <SectionHeader
-                title="Agenda e rotina"
-                description="Eventos da escola e registros diarios da crianca."
-              />
-              <Box gap="md">
-                {data.events.map((event) => (
-                  <Box
-                    key={event.id}
-                    gap="xs"
-                    padding="md"
-                    radius="lg"
-                    backgroundColor="background"
-                    borderColor="border"
-                    borderWidth={1}
-                  >
-                    <Text variant="label">{event.title}</Text>
-                    <Text color="mutedText">
-                      {event.category} • {formatDateTime(event.date)}
-                    </Text>
-                  </Box>
-                ))}
-              </Box>
-              <Button
-                title="Ver agenda"
-                variant="ghost"
-                onPress={() => navigation.navigate("Calendar")}
-              />
-            </Card>
-
-            <Card>
-              <SectionHeader
-                title="Rotina da crianca"
-                description="Sintese de acompanhamento diario para evolucao futura."
-              />
-              {latestReport ? (
-                <Box
-                  gap="md"
-                  padding="md"
-                  radius="lg"
-                  backgroundColor="background"
-                  borderColor="border"
-                  borderWidth={1}
-                >
-                  <Box gap="xs">
-                    <Text variant="label">
-                      {latestReport.studentName} • {latestReport.date}
-                    </Text>
-                    <Text color="mutedText">{latestReport.highlight}</Text>
-                  </Box>
-                  <View style={{ gap: theme.spacing.xs }}>
-                    <Text color="mutedText">
-                      Alimentacao: {latestReport.meals}
-                    </Text>
-                    <Text color="mutedText">Descanso: {latestReport.nap}</Text>
-                    <Text color="mutedText">Humor: {latestReport.mood}</Text>
+                  <View className="flex-row items-center gap-2">
+                    <Ionicons
+                      name="location-outline"
+                      size={18}
+                      color={theme.colors.primary}
+                    />
+                    <Text>{nextEvent.location}</Text>
                   </View>
-                </Box>
-              ) : (
-                <Text color="mutedText">
-                  Nenhum registro de rotina disponivel.
-                </Text>
-              )}
-              <Button
-                title="Ver rotina diaria"
-                variant="ghost"
-                onPress={() => navigation.navigate("DailyReports")}
-              />
-            </Card>
+                </View>
+              </Card>
+            ) : null}
 
-            <Card>
-              <SectionHeader
-                title="Exploracao pedagogica"
-                description="Atalho para a camada de atividades e objetivos."
-              />
-              <Box
-                gap="sm"
-                padding="md"
-                radius="lg"
-                backgroundColor="background"
-                borderColor="border"
-                borderWidth={1}
+            {latestReport ? (
+              <Card
+                style={{
+                  borderRadius: 40,
+                  padding: theme.spacing.xl,
+                  gap: theme.spacing.lg,
+                }}
               >
-                <Text variant="label">Framework atual</Text>
-                <Text color="mutedText">
-                  {currentTenant.moduleConfig.pedagogy.framework} • objetivos{" "}
-                  {currentTenant.moduleConfig.pedagogy.showLearningObjectives
-                    ? "visiveis"
-                    : "ocultos"}
-                </Text>
-                <Button
-                  title="Ver atividades pedagogicas"
-                  variant="ghost"
-                  onPress={() => navigation.navigate("PedagogicalActivities")}
-                />
-              </Box>
-            </Card>
+                <View className="gap-2">
+                  <View className="flex-row items-center gap-2">
+                    <Ionicons
+                      name="document-text"
+                      size={18}
+                      color={theme.colors.secondary}
+                    />
+                    <Text variant="headline">Resumo da rotina</Text>
+                  </View>
+                  <Text color="mutedText">
+                    Acompanhe como foi o dia da crianca na escola.
+                  </Text>
+                </View>
 
-            <Card>
-              <SectionHeader
-                title="Contexto da implementacao"
-                description="Indicadores da fundacao atual para proxima evolucao."
-              />
-              <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
-                <HomeMetric label="Tenant" value={currentTenant.id} />
-                <HomeMetric label="Tab atual" value="Inicio" />
-              </View>
-              <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
-                <HomeMetric label="Comunicados" value={data.announcements.length} />
-                <HomeMetric label="Eventos" value={data.events.length} />
-              </View>
-              <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
-                <HomeMetric label="Rotinas" value={data.reports.length} />
-                <HomeMetric label="Modulos" value={directModules.length} />
-              </View>
-            </Card>
-          </>
+                <View className="flex-row flex-wrap gap-4">
+                  <RoutineMetric
+                    label="Alimentacao"
+                    value="Excelente"
+                    icon="restaurant"
+                    accent="#6ff7f6"
+                  />
+                  <RoutineMetric
+                    label="Sono"
+                    value={latestReport.napDuration}
+                    icon="moon"
+                    accent="#d7baff"
+                  />
+                  <RoutineMetric
+                    label="Humor"
+                    value="Radiante"
+                    icon="happy"
+                    accent="#ffe087"
+                  />
+                </View>
+              </Card>
+            ) : null}
+          </View>
         )}
       </ScrollView>
     </Screen>

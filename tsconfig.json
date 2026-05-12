@@ -5,6 +5,8 @@
   },
   "include": [
     "**/*.ts",
-    "**/*.tsx"
+    "**/*.tsx",
+    "**/*.d.ts",
+    "nativewind-env.d.ts"
   ]
 }

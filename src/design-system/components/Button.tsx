@@ -6,18 +6,23 @@ type ButtonProps = {
   title: string;
   onPress?: () => void;
   variant?: "primary" | "secondary" | "ghost";
+  className?: string;
+  textClassName?: string;
 };
 
 export function Button({
   title,
   onPress,
   variant = "primary",
+  className,
+  textClassName,
 }: ButtonProps) {
   const theme = useTheme();
 
   return (
     <Pressable
       onPress={onPress}
+      className={className}
       style={({ pressed }) => {
         const backgroundColor =
           variant === "primary"
@@ -43,6 +48,7 @@ export function Button({
       }}
     >
       <Text
+        className={textClassName}
         variant="label"
         style={{
           color:

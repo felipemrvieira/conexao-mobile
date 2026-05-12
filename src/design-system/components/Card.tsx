@@ -4,15 +4,23 @@ import { Box } from "./Box";
 import { useTheme } from "../theme";
 
 type CardProps = PropsWithChildren<{
+  className?: string;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
   active?: boolean;
 }>;
 
-export function Card({ children, style, onPress, active = false }: CardProps) {
+export function Card({
+  children,
+  className,
+  style,
+  onPress,
+  active = false,
+}: CardProps) {
   const theme = useTheme();
   const cardNode = (
     <Box
+      className={className}
       backgroundColor="surface"
       radius="xl"
       padding="xl"

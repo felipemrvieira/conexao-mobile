@@ -4,13 +4,15 @@ import { useTheme } from "../theme";
 
 type ScreenProps = PropsWithChildren<{
   padded?: boolean;
+  className?: string;
 }>;
 
-export function Screen({ children, padded = true }: ScreenProps) {
+export function Screen({ children, padded = true, className }: ScreenProps) {
   const theme = useTheme();
 
   return (
     <SafeAreaView
+      className={className}
       style={{
         flex: 1,
         backgroundColor: theme.colors.background,

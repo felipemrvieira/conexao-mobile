@@ -8,6 +8,7 @@ import type { SpacingToken } from "../tokens/spacing";
 type ThemeColorKey = keyof AppTheme["colors"];
 
 type BoxProps = PropsWithChildren<{
+  className?: string;
   style?: StyleProp<ViewStyle>;
   backgroundColor?: ThemeColorKey;
   padding?: SpacingToken | number;
@@ -41,6 +42,7 @@ function resolveRadius(
 
 export function Box({
   children,
+  className,
   style,
   backgroundColor,
   padding,
@@ -53,6 +55,7 @@ export function Box({
 
   return (
     <View
+      className={className}
       style={[
         {
           backgroundColor: backgroundColor

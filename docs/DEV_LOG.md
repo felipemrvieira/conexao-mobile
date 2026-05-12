@@ -616,6 +616,266 @@ Proximos passos:
 
 ## Backlog tecnico
 
+### Sessao 019 — Evolucao editorial da Central da escola
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- reformulada a tela `Central da escola` com base na direcao visual editorial criada para o modulo
+- incorporados blocos de hero institucional, coordenacao, canais, missao, social e localizacao
+- mantida a implementacao dentro do design system atual, sem depender do HTML/Tailwind de referencia
+
+Arquivos criados/alterados:
+- `src/screens/SchoolInfoScreen.tsx`
+- `docs/RUNBOOK.md`
+- `docs/DEV_LOG.md`
+
+Decisoes tomadas:
+- adaptar a referencia visual para React Native sem copiar a estrutura web literalmente
+- usar placeholders visuais e composicao de superficie em vez de depender de imagens remotas reais da escola
+- tratar a `Central da escola` como tela institucional premium dentro da base white-label
+
+Pendencias:
+- avaliar se esse mesmo nivel editorial deve subir para `Galeria` e `Atividades pedagogicas`
+- revisar se vale criar um componente compartilhado para hero editorial
+- decidir quando introduzir imagens reais por tenant
+
+Proximos passos:
+- consolidar os padroes visuais que surgiram nesta tela
+- avaliar extração de componentes reutilizáveis para hero, tile de acao e placeholders imageticos
+- revisar alinhamento visual entre `Escola`, `Home` e `Galeria`
+
+### Sessao 020 — Evolucao editorial do Perfil da crianca
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- reformulada a tela `Perfil da crianca` com composicao mais emocional e segura, inspirada na referencia visual mobile
+- enriquecido o contrato de `StudentProfile` com responsaveis, autorizados de saida e resumos institucionais
+- mantida a estrategia de dados mockados com shape mais proximo do produto futuro
+
+Arquivos criados/alterados:
+- `src/types/models.ts`
+- `src/mocks/students.mock.ts`
+- `src/screens/StudentProfileScreen.tsx`
+
+Decisoes tomadas:
+- usar um hero de perfil com avatar, badges e blocos de contexto em vez de uma tela puramente cadastral
+- modelar contatos e autorizacoes como listas tipadas para facilitar futura troca por API
+- tratar saude, documentacao e historico como secoes importantes, mas ainda demonstrativas
+
+Pendencias:
+- avaliar extracao de um componente compartilhado para cards de pessoa e autorizacao
+- decidir quando o modulo deve ganhar edicao real ou acoes por item
+- revisar se as fotos de perfil passarao a vir por tenant, aluno ou API
+
+Proximos passos:
+- alinhar visualmente `Perfil da crianca` com `Galeria` e `Atividades pedagogicas`
+- revisar reuso entre chips de status, badges e blocos de metadata
+- continuar refinando os modulos da stack `Escola`
+
+### Sessao 021 — Evolucao editorial da Galeria
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- reformulada a `Galeria` com composicao mais imagetica e atmosfera de scrapbook premium
+- mantido o uso de filtros locais e selecao de album, agora com cards mais fortes e narrativa visual melhor definida
+- adicionados placeholders e tratamento visual que valorizam memoria afetiva sem depender de feed social generico
+
+Arquivos criados/alterados:
+- `src/screens/GalleryScreen.tsx`
+
+Decisoes tomadas:
+- adaptar a referencia HTML para uma grade editorial mobile, sem replicar layout web literalmente
+- usar placeholders visuais e cards com variacao de composicao para sugerir albuns reais
+- manter a interacao local simples, priorizando linguagem visual e estrutura de produto
+
+Pendencias:
+- avaliar se vale extrair um componente compartilhado para posters/cover cards
+- decidir quando a galeria deve ganhar visualizacao detalhada de album
+- revisar futura estrategia de imagens reais, cache e carregamento progressivo
+
+Proximos passos:
+- consolidar a linguagem imagetica do modulo `Galeria`
+- alinhar FAB e filtros com a futura estrategia de interacoes reais
+- manter consistencia visual com os demais modulos editoriais
+
+### Sessao 022 — Evolucao editorial das Atividades pedagogicas
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- reformulada a tela `Atividades pedagogicas` com hero suave, destaque semanal e lista de registros mais rica
+- reforcada a leitura de objetivo, turma, campo de experiencia e status pedagogico
+- mantida a estrutura compatível com mocks e services assicronos ja existentes
+
+Arquivos criados/alterados:
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+
+Decisoes tomadas:
+- posicionar o modulo como um espaco de credibilidade pedagogica, e nao apenas de tarefas
+- usar cores de apoio e metadata estruturada para reforcar intencionalidade educativa
+- manter a CTA como demonstrativa, sem acoplar regra de negocio real
+
+Pendencias:
+- revisar se o modulo precisa de detalhe de atividade em uma tela propria
+- avaliar extracao de componentes compartilhados para hero editorial e status pill
+- decidir quando incluir evidencias, materiais e objetivos com mais profundidade
+
+Proximos passos:
+- revisar se `Home` deve refletir melhor esse novo nivel de densidade visual dos modulos
+- consolidar os padroes editoriais que surgiram na stack `Escola`
+- preparar a proxima iteracao focada em aprofundar interacoes ou detalhamento de dados
+
+### Sessao 023 — Evolucao editorial da Rotina diaria
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- reformulada a tela `Rotina diaria` com destaque principal, indicadores de bem-estar e linha do tempo
+- preservados os filtros locais de visualizacao e a selecao de registro, agora com composicao mais acolhedora
+- mantida a integracao com os mesmos mocks e services assicronos
+
+Arquivos criados/alterados:
+- `src/screens/DailyReportsScreen.tsx`
+
+Decisoes tomadas:
+- adaptar a referencia visual para uma leitura mobile mais emocional, sem replicar a estrutura web
+- usar destaque pedagogico, stats e timeline para melhorar a escaneabilidade da rotina
+- manter as interacoes locais simples, apenas elevando o nivel editorial da tela
+
+Pendencias:
+- revisar se a timeline deve ganhar mais tipos de evento no contrato futuro
+- avaliar extracao de tiles de estatistica e item de timeline para o design system
+- decidir quando a rotina deve suportar multiplas criancas e mais granularidade diaria
+
+Proximos passos:
+- alinhar `Rotina diaria` visualmente com a nova fase editorial dos demais modulos
+- revisar se a `Home` deve refletir melhor esse nivel de profundidade visual
+- continuar refinando os modulos centrais fora da stack `Escola`
+
+### Sessao 024 — Evolucao editorial da Agenda
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- reformulada a tela `Agenda` com calendario horizontal, destaque do proximo evento e lista diaria mais rica
+- preservados filtros por status e selecao local do evento ativo
+- mantida a base mockada atual, mas com leitura visual mais proxima de um calendario escolar real
+
+Arquivos criados/alterados:
+- `src/screens/CalendarScreen.tsx`
+
+Decisoes tomadas:
+- adaptar a referencia para React Native com foco em escaneabilidade e orientacao rapida do dia
+- usar chips de dia, card de evento em destaque e lista de agenda para reforcar o fluxo do modulo
+- manter as acoes como demonstrativas, sem acoplamento a confirmacoes reais ou backend
+
+Pendencias:
+- avaliar se a agenda deve ganhar agrupamento por data ou mes no contrato futuro
+- decidir quando o modulo precisa de estado de confirmacao real por familia
+- revisar se o calendario horizontal deve virar componente compartilhado
+
+Proximos passos:
+- alinhar o modulo `Agenda` com a `Home` para reforcar a descoberta dos eventos
+- consolidar os componentes visuais que estao surgindo em mais de uma tela
+- preparar a proxima iteracao de refinamento dos modulos centrais
+
+### Sessao 025 — Fundacao do NativeWind
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- instalada a base do `NativeWind` para Expo, sem migrar telas ainda
+- configurados `babel`, `metro`, `tailwind.config`, `global.css` e tipagem de `className`
+- mantida a arquitetura atual de tema/tenant como fonte de verdade para branding dinamico
+
+Arquivos criados/alterados:
+- `package.json`
+- `package-lock.json`
+- `babel.config.js`
+- `metro.config.js`
+- `tailwind.config.js`
+- `global.css`
+- `nativewind-env.d.ts`
+- `App.tsx`
+- `tsconfig.json`
+
+Decisoes tomadas:
+- usar `NativeWind` como camada de ergonomia para layout e composicao, e nao como substituto do sistema de tema
+- manter cores, branding e estados dinamicos acoplados ao `ThemeProvider`
+- preparar primeiro a infraestrutura, antes de iniciar migracao de telas reais
+
+Pendencias:
+- definir a convencao hibrida de quando usar `className` e quando usar `style` baseado no theme
+- criar uma primeira tela piloto em `NativeWind`
+- revisar a estrategia de mapeamento entre tokens do design system e utilitarios Tailwind
+
+Proximos passos:
+- migrar uma ou duas telas piloto para validar a abordagem hibrida
+- documentar a convencao de uso do `NativeWind` no projeto
+- avaliar se alguns componentes base do DS devem aceitar `className`
+
+### Sessao 026 — Adaptacao de Inicio e Avisos com artefatos da pasta UI
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- usadas as referencias de `ui/inicio` e `ui/avisos` para aproximar as telas reais do app do material gerado no Stitch
+- aplicada uma abordagem hibrida com `NativeWind` para layout/composicao e `theme` para branding dinamico
+- reorganizada a `Home` como hub mais editorial e reestruturada a tela de `Comunicados` com destaque e cards mais fiéis ao artefato
+
+Arquivos criados/alterados:
+- `src/screens/HomeScreen.tsx`
+- `src/screens/AnnouncementsScreen.tsx`
+
+Decisoes tomadas:
+- usar `className` principalmente em layout e estrutura, sem abandonar `style` dinamico ligado ao tenant
+- manter a navegacao atual e a base mockada, alterando apenas composicao e hierarquia visual
+- tratar `Inicio` e `Avisos` como primeiras telas centrais a validar a ergonomia do `NativeWind` no projeto
+
+Pendencias:
+- revisar se vale extrair alguns blocos recorrentes agora que surgiram padroes mais claros de hero, shortcut e card editorial
+- avaliar se a `Home` deve ganhar mais aprofundamento de conteudo institucional ou continuar como hub enxuto
+- decidir se `Card`, `Box` e outros componentes base devem aceitar `className` nativamente
+
+Proximos passos:
+- revisar as demais telas com foco em consistencia fina, e nao mais em estrutura macro
+- documentar a convencao hibrida de `NativeWind` no repositório
+- decidir quais componentes do design system merecem uma camada nativa de suporte a utilitarios
+
+### Sessao 027 — Consistencia do design system para NativeWind
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- adicionada uma camada basica de suporte a `className` nos componentes fundamentais do design system
+- reduzido o atrito para seguir os artefatos da pasta `ui/` sem abandonar o theme dinamico do app
+- preservada a compatibilidade das telas existentes com a abordagem anterior baseada em `style`
+
+Arquivos criados/alterados:
+- `src/design-system/components/Box.tsx`
+- `src/design-system/components/Text.tsx`
+- `src/design-system/components/Button.tsx`
+- `src/design-system/components/Card.tsx`
+- `src/design-system/components/Screen.tsx`
+
+Decisoes tomadas:
+- expor `className` apenas nos componentes base mais usados, em vez de espalhar `View` e `Text` crus pelas telas
+- manter `style` e `className` convivendo, para que o app continue usando tokens e cores dinâmicas por tenant
+- evitar uma migração ampla do DS antes de validar a ergonomia com telas reais
+
+Pendencias:
+- avaliar se `Logo`, `SectionHeader` e `AppTopBar` tambem devem aceitar `className`
+- documentar a convencao de composicao hibrida para o time
+- revisar se vale criar componentes editoriais compartilhados sobre essa nova base
+
+Proximos passos:
+- fazer um passe fino de consistencia nos modulos ja adaptados
+- documentar o uso combinado de `className` e `theme`
+- decidir quais componentes editoriais devem ser promovidos ao DS
+
 ### A fazer
 
 - criar telas reais dos modulos

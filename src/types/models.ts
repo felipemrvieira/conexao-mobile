@@ -69,6 +69,19 @@ export type StudentProfile = {
   guardianRelation: string;
   allergies: string;
   pickupContact: string;
+  avatarAccent?: "yellow" | "blue" | "orange";
+  guardians: Array<{
+    name: string;
+    relation: string;
+    phone: string;
+  }>;
+  authorizedPickupContacts: Array<{
+    name: string;
+    relation: string;
+    type?: "family" | "transport";
+  }>;
+  documentsSummary: string;
+  academicSummary: string;
 };
 
 export type SchoolInfo = {

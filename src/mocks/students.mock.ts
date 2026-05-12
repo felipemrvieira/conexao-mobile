@@ -11,6 +11,38 @@ export const mockStudents: StudentProfile[] = [
     guardianRelation: "Mae",
     allergies: "Nenhuma informada",
     pickupContact: "Rafael Oliveira",
+    avatarAccent: "yellow",
+    guardians: [
+      {
+        name: "Marina Oliveira",
+        relation: "Mae",
+        phone: "(81) 98888-1001",
+      },
+      {
+        name: "Rafael Oliveira",
+        relation: "Pai",
+        phone: "(81) 98888-1002",
+      },
+    ],
+    authorizedPickupContacts: [
+      {
+        name: "Sonia Oliveira",
+        relation: "Avo materna",
+        type: "family",
+      },
+      {
+        name: "Paulo Oliveira",
+        relation: "Avo materno",
+        type: "family",
+      },
+      {
+        name: "Transporte Sol Nascente",
+        relation: "Escolar autorizado",
+        type: "transport",
+      },
+    ],
+    documentsSummary: "Carteira de vacinacao, certidao e ficha de saude em dia.",
+    academicSummary: "Relatorios descritivos e registros de desenvolvimento atualizados bimestralmente.",
   },
   {
     id: "stu-2",
@@ -22,5 +54,32 @@ export const mockStudents: StudentProfile[] = [
     guardianRelation: "Mae",
     allergies: "Sensibilidade a corante artificial",
     pickupContact: "Bruno Santos",
+    avatarAccent: "blue",
+    guardians: [
+      {
+        name: "Camila Santos",
+        relation: "Mae",
+        phone: "(81) 98888-2001",
+      },
+      {
+        name: "Bruno Santos",
+        relation: "Pai",
+        phone: "(81) 98888-2002",
+      },
+    ],
+    authorizedPickupContacts: [
+      {
+        name: "Luciana Santos",
+        relation: "Tia",
+        type: "family",
+      },
+      {
+        name: "Carlos Santos",
+        relation: "Avo paterno",
+        type: "family",
+      },
+    ],
+    documentsSummary: "Documentacao principal validada e anexos medicos atualizados.",
+    academicSummary: "Historico pedagogico organizado com devolutivas compartilhadas com a familia.",
   },
 ];

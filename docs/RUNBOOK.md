@@ -157,7 +157,7 @@ Estrutura de navegacao atual:
 - tab `Rotina`: Rotina diaria
 - tab `Escola`: Atividades pedagogicas, Galeria, Perfil da crianca e Central da escola
 - top bar compartilhada com shell flutuante inspirada na landing page
-- tabs com glifos tipograficos simples, sem dependencia extra de icones
+- tabs com `Ionicons` reais e barra fixa no bottom
 
 ## O que nao faz hoje
 
@@ -210,6 +210,7 @@ Validado nesta base:
 - `expo config` resolvendo `escola-conexao`
 - fallback de tenant invalido para `default`
 - `expo export` gerando bundle para os dois tenants locais
+- `NativeWind` configurado e reconhecido pelo Expo/Metro
 
 Riscos conhecidos:
 
@@ -217,11 +218,13 @@ Riscos conhecidos:
 - ainda nao existe estrategia de fontes por tenant
 - ainda nao existe estrategia de assets remotos
 - a Home ainda e apenas uma tela demonstrativa
+- `NativeWind` ainda esta apenas configurado; nenhuma tela foi migrada totalmente para `className` nesta etapa
+- os componentes base `Box`, `Text`, `Button`, `Card` e `Screen` ja aceitam `className` para suportar a abordagem hibrida
 - estados de loading/error/empty agora usam componentes compartilhados simples
-- a tab bar ainda usa glifos tipograficos temporarios, sem iconografia definitiva
+- a tab bar usa `Ionicons`, mas a estrategia visual definitiva de iconografia ainda pode evoluir
+- a top bar compartilhada ainda prioriza contexto visual e navegacao, sem acoes reais por tela
 - cargas assicronas agora compartilham um hook utilitario simples
 - a Home ja foi refinada visualmente, mas ainda nao representa layout final de produto
-- a top bar ainda nao possui acoes contextuais reais, apenas contexto visual e navegacao
 - `Comunicados` e `Agenda` ja usam composicao mais proxima de produto, mas ainda com mocks locais
 - `Rotina diaria` tambem ja foi evoluida para uma composicao de produto inicial
 - `Galeria` e `Perfil da crianca` agora seguem a mesma linha de composicao de produto inicial
@@ -230,6 +233,14 @@ Riscos conhecidos:
 - `Comunicados`, `Agenda` e `Rotina diaria` agora possuem filtros ou selecao local para validar interacoes sem backend
 - `Galeria`, `Perfil da crianca` e `Atividades pedagogicas` agora seguem o mesmo padrao de interacao local
 - a navegacao agora combina top bar compartilhada e tabs orientadas aos principais recursos
+- `Central da escola` foi evoluida para uma composicao institucional mais editorial, com blocos de hero, missao, canais e localizacao
+- `Perfil da crianca` agora possui hero de perfil, saude, responsaveis, autorizados e blocos institucionais
+- `Galeria` agora segue uma linguagem mais imagetica/editorial, com posters de album e atmosfera de scrapbook
+- `Atividades pedagogicas` agora reforca objetivo, turma, campo de experiencia e status em uma composicao mais formativa
+- `Rotina diaria` agora usa destaque principal, indicadores de bem-estar e linha do tempo editorial
+- `Agenda` agora usa calendario horizontal, destaque de proximo evento e lista diaria mais forte
+- `Inicio` agora esta mais proximo do artefato editorial, com greeting, atalhos e cards centrais reorganizados
+- `Avisos` agora segue melhor a estrutura do Stitch, com destaque principal e cards regulares por categoria
 
 ## Troubleshooting rapido
 

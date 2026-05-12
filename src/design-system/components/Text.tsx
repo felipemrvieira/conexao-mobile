@@ -4,6 +4,7 @@ import { useTheme } from "../theme";
 import type { TypographyVariant } from "../tokens/typography";
 
 type TextProps = ComponentProps<typeof RNText> & {
+  className?: string;
   variant?: TypographyVariant;
   color?: "primary" | "secondary" | "text" | "mutedText";
   align?: "auto" | "left" | "right" | "center" | "justify";
@@ -13,6 +14,7 @@ type TextProps = ComponentProps<typeof RNText> & {
 
 export function Text({
   children,
+  className,
   variant = "body",
   color = "text",
   align,
@@ -30,6 +32,7 @@ export function Text({
   return (
     <RNText
       {...rest}
+      className={className}
       style={[
         {
           color: theme.colors[color],
