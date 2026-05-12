@@ -1085,6 +1085,89 @@ Proximos passos:
 - seguir refinando a biblioteca editorial conforme repeticao real aparecer
 - manter `docs/UI_CONVENTIONS.md` atualizado a cada nova camada compartilhada do DS
 
+### Sessao 035 — Extracao de TimelineItem
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- extraido `TimelineItem` para o design system editorial
+- simplificada a implementacao local de `Rotina diaria`
+- preparado um bloco reutilizavel para futuras timelines em outros modulos
+
+Arquivos criados/alterados:
+- `src/design-system/components/TimelineItem.tsx`
+- `src/design-system/components/index.ts`
+- `src/screens/DailyReportsScreen.tsx`
+
+Decisoes tomadas:
+- promover o componente mesmo com repeticao concentrada em uma unica tela, porque o padrao visual ja esta estavel e recorrente no proprio modulo
+- manter `hideConnector` como escape simples para o ultimo item da linha do tempo
+- tratar timeline como componente editorial, nao como item generico de lista
+
+Pendencias:
+- revisar se `Home` e `Avisos` ainda escondem padroes de destaque suficientes para nova extracao
+- avaliar se `Rotina diaria` pede um hero split compartilhado proprio
+- decidir quando fazer novo commit da rodada atual
+
+Proximos passos:
+- revisar repeticao restante em cards de destaque e listas interativas
+- avaliar se vale extrair um hero split para `Rotina diaria`
+- continuar consolidando o DS editorial com base em repeticao real
+
+### Sessao 036 — Refinamento visual da Home
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- aproximada a `Home` do artefato visual de `ui/inicio`
+- refinados hero, atalhos, cards de destaque e resumo da rotina
+- adicionada uma acao flutuante de suporte para acompanhar a direcao visual da referencia
+
+Arquivos criados/alterados:
+- `src/screens/HomeScreen.tsx`
+
+Decisoes tomadas:
+- tratar esta rodada como ajuste de fidelidade visual, sem alterar a navegacao global
+- usar atalhos editoriais mais proximos do Stitch, mesmo quando a rota real ainda aponta para modulos existentes
+- manter os metric cards da Home implementados localmente por enquanto, porque o layout difere do `MetricTile` generico
+
+Pendencias:
+- revisar o top spacing e o comportamento da top bar no device apos essa aproximacao
+- avaliar se os atalhos da Home devem ganhar um componente editorial proprio com icone circular maior
+- decidir qual sera a proxima tela a receber o mesmo nivel de fidelidade visual
+
+Proximos passos:
+- seguir para `Avisos` ou `Agenda` com o mesmo criterio de comparacao entre app e artefato
+- revisar se alguns ajustes da Home merecem subir para o design system
+- consolidar o refinamento visual tela a tela com validacao no device
+
+### Sessao 037 — Ajuste da bottom navigation ao padrao visual
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- aproximada a bottom navigation do padrao mostrado nos artefatos do Stitch
+- reforcado o item ativo em formato de capsula
+- ajustados altura, arredondamento superior, sombra e ritmo interno da barra
+
+Arquivos criados/alterados:
+- `src/navigation/AppNavigator.tsx`
+
+Decisoes tomadas:
+- manter o `BottomTabNavigator` nativo nesta etapa, explorando ao maximo as opcoes visuais antes de partir para barra totalmente customizada
+- usar fundo ativo em tom lavanda para reproduzir melhor a capsula do item selecionado
+- manter a barra fixa e integral na largura para seguir a referencia atual do projeto
+
+Pendencias:
+- validar no device se a altura final da barra esta ideal em telas menores
+- avaliar se o estado inativo ainda precisa de feedback visual de pressed mais evidente
+- decidir se a proxima rodada exigira tab bar custom completa ou se a base atual ja e suficiente
+
+Proximos passos:
+- revisar `Avisos` com o mesmo criterio de fidelidade visual da Home
+- fazer ajuste fino de top bar e espacamento entre conteudo e bottom nav no device
+- consolidar o refinamento visual tela a tela
+
 ### A fazer
 
 - criar telas reais dos modulos

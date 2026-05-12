@@ -10,8 +10,6 @@ import {
   Card,
   ErrorState,
   LoadingState,
-  Logo,
-  MetricTile,
   Screen,
   ShortcutTile,
   Text,
@@ -30,38 +28,13 @@ type HomeState = {
   reports: DailyReport[];
 };
 
-const moduleLabels = {
-  home: "Inicio",
-  announcements: "Mensagens",
-  calendar: "Agenda",
-  dailyReports: "Rotina",
-  pedagogicalActivities: "Atividades",
-  gallery: "Fotos",
-  messages: "Mensagens",
-  notifications: "Notificacoes",
-  studentProfile: "Perfil",
-  schoolInfo: "Escola",
-} as const;
-
-const moduleIcons: Partial<
-  Record<keyof typeof moduleLabels, keyof typeof Ionicons.glyphMap>
-> = {
-  announcements: "chatbubble-ellipses",
-  calendar: "calendar",
-  dailyReports: "restaurant",
-  gallery: "images",
-  pedagogicalActivities: "sparkles",
-  studentProfile: "person-circle",
-  schoolInfo: "school",
-};
-
-const moduleRoutes: Partial<
-  Record<keyof typeof moduleLabels, keyof HomeStackParamList>
-> = {
-  announcements: "Announcements",
-  calendar: "Calendar",
-  dailyReports: "DailyReports",
-  pedagogicalActivities: "PedagogicalActivities",
+type ShortcutDefinition = {
+  key: string;
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  accent: string;
+  route?: keyof HomeStackParamList;
+  tabRoute?: "Avisos" | "Agenda" | "Rotina" | "Escola";
 };
 
 function getGreeting() {
@@ -94,10 +67,24 @@ function formatEventDate(value: string) {
   });
 }
 
+function getFamilyGreetingName(reports: DailyReport[]) {
+  const studentName = reports[0]?.studentName;
+
+  if (!studentName) {
+    return "Familias";
+  }
+
+  const parts = studentName.split(" ").filter(Boolean);
+  const familyName = parts.length > 1 ? parts[parts.length - 1] : studentName;
+
+  return `Familia ${familyName}`;
+}
+
 export function HomeScreen() {
   const theme = useTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
+  const rootNavigation = navigation.getParent();
   const {
     data,
     loading,
@@ -123,15 +110,43 @@ export function HomeScreen() {
 
   const enabledModules = Object.entries(currentTenant.featureFlags)
     .filter(([, enabled]) => enabled)
-    .map(([key]) => key as keyof typeof moduleLabels);
+    .map(([key]) => key);
 
-  const directModules = enabledModules
-    .filter((moduleKey) => moduleRoutes[moduleKey] && moduleIcons[moduleKey])
-    .slice(0, 4);
+  const shortcuts = [
+    {
+      key: "announcements",
+      label: "Mensagens",
+      icon: "chatbubble-outline" as const,
+      accent: "#d7baff",
+      route: "Announcements",
+    },
+    {
+      key: "pedagogicalActivities",
+      label: "Notas",
+      icon: "star-outline" as const,
+      accent: "#6ff7f6",
+      route: "PedagogicalActivities",
+    },
+    {
+      key: "gallery",
+      label: "Fotos",
+      icon: "images-outline" as const,
+      accent: "#ffe087",
+      tabRoute: "Escola",
+    },
+    {
+      key: "dailyReports",
+      label: "Cardapio",
+      icon: "restaurant-outline" as const,
+      accent: "#ffdad6",
+      route: "DailyReports",
+    },
+  ] satisfies ShortcutDefinition[];
 
   const nextEvent = data.events[0];
   const latestAnnouncement = data.announcements[0];
   const latestReport = data.reports[0];
+  const familyGreetingName = getFamilyGreetingName(data.reports);
 
   return (
     <Screen padded={false}>
@@ -144,42 +159,56 @@ export function HomeScreen() {
           gap: theme.spacing.xl,
         }}
       >
-        <View className="relative overflow-hidden">
-          <View className="absolute right-0 top-0 opacity-10">
-            <Ionicons name="sparkles" size={160} color={theme.colors.primary} />
+        <View className="relative overflow-hidden pb-4 pt-2">
+          <View
+            className="absolute right-[-16] top-[-12] opacity-10"
+            style={{ transform: [{ rotate: "8deg" }] }}
+          >
+            <Ionicons name="sparkles" size={176} color={theme.colors.primary} />
           </View>
 
           <View className="gap-1">
             <Text variant="label" color="primary">
-              {getGreeting()} • {env.appEnv}
+              {`${getGreeting()} • ${env.appEnv}`}
             </Text>
-            <Text variant="display">{`Ola, familias`}</Text>
+            <Text
+              variant="display"
+              style={{
+                maxWidth: 240,
+                color: theme.colors.primary,
+              }}
+            >
+              {`Ola, ${familyGreetingName}!`}
+            </Text>
             <Text color="mutedText">
-              {currentTenant.schoolName} • {currentTenant.slogan}
+              {currentTenant.slogan}
             </Text>
           </View>
         </View>
 
         <View className="flex-row flex-wrap gap-4">
-          {directModules.map((moduleKey, index) => {
-            const route = moduleRoutes[moduleKey];
-            const icon = moduleIcons[moduleKey];
-            const accents = ["#d7baff", "#6ff7f6", "#ffe087", "#ffdad6"] as const;
-
-            if (!route || !icon) {
-              return null;
-            }
-
+          {shortcuts
+            .filter((item) => enabledModules.includes(item.key))
+            .map((shortcut) => {
             return (
               <ShortcutTile
-                key={moduleKey}
-                label={moduleLabels[moduleKey]}
-                icon={icon}
-                accent={accents[index % accents.length]}
-                onPress={() => navigation.navigate(route)}
+                key={shortcut.key}
+                label={shortcut.label}
+                icon={shortcut.icon}
+                accent={shortcut.accent}
+                onPress={() => {
+                  if (shortcut.route) {
+                    navigation.navigate(shortcut.route);
+                    return;
+                  }
+
+                  if (shortcut.tabRoute) {
+                    rootNavigation?.navigate(shortcut.tabRoute);
+                  }
+                }}
               />
             );
-          })}
+            })}
         </View>
 
         {loading ? (
@@ -198,8 +227,21 @@ export function HomeScreen() {
                   borderRadius: 40,
                   padding: theme.spacing.xl,
                   gap: theme.spacing.lg,
+                  overflow: "hidden",
                 }}
               >
+                <View
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    right: 0,
+                    width: 96,
+                    height: 96,
+                    borderBottomLeftRadius: 96,
+                    backgroundColor: "#d7baff",
+                    opacity: 0.22,
+                  }}
+                />
                 <View className="flex-row items-center gap-2">
                   <Ionicons
                     name="megaphone"
@@ -262,7 +304,9 @@ export function HomeScreen() {
 
                 <View className="gap-2">
                   <Text variant="headline">{nextEvent.title}</Text>
-                  <Text color="mutedText">{nextEvent.category}</Text>
+                  <Text color="mutedText">
+                    {`${nextEvent.category} • ${nextEvent.audience}`}
+                  </Text>
                 </View>
 
                 <View className="gap-2">
@@ -309,33 +353,103 @@ export function HomeScreen() {
                 </View>
 
                 <View className="flex-row flex-wrap gap-4">
-                  <MetricTile
-                    label="Alimentacao"
-                    value="Excelente"
-                    icon="restaurant"
-                    accent="#6ff7f6"
-                    minWidth={180}
-                  />
-                  <MetricTile
-                    label="Sono"
-                    value={latestReport.napDuration}
-                    icon="moon"
-                    accent="#d7baff"
-                    minWidth={180}
-                  />
-                  <MetricTile
-                    label="Humor"
-                    value="Radiante"
-                    icon="happy"
-                    accent="#ffe087"
-                    minWidth={180}
-                  />
+                  {[
+                    {
+                      label: "ALIMENTACAO",
+                      value: "Excelente",
+                      icon: "restaurant",
+                      accent: "#6ff7f6",
+                      color: theme.colors.secondary,
+                    },
+                    {
+                      label: "SONO",
+                      value: latestReport.napDuration,
+                      icon: "moon",
+                      accent: "#d7baff",
+                      color: theme.colors.primary,
+                    },
+                    {
+                      label: "HUMOR",
+                      value: "Radiante",
+                      icon: "happy",
+                      accent: "#ffe087",
+                      color: "#735c00",
+                    },
+                  ].map((metric) => (
+                    <Box
+                      key={metric.label}
+                      backgroundColor="background"
+                      radius="xl"
+                      className="flex-row items-center gap-4"
+                      style={{
+                        flex: 1,
+                        minWidth: 180,
+                        paddingHorizontal: theme.spacing.lg,
+                        paddingVertical: theme.spacing.lg,
+                      }}
+                    >
+                      <View
+                        className="h-12 w-12 items-center justify-center rounded-full"
+                        style={{ backgroundColor: metric.accent }}
+                      >
+                        <Ionicons
+                          name={metric.icon as keyof typeof Ionicons.glyphMap}
+                          size={22}
+                          color={metric.color}
+                        />
+                      </View>
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <Text
+                          variant="label"
+                          color="mutedText"
+                          style={{
+                            fontSize: 11,
+                            letterSpacing: 0.2,
+                          }}
+                        >
+                          {metric.label}
+                        </Text>
+                        <Text
+                          variant="headline"
+                          style={{ color: metric.color }}
+                        >
+                          {metric.value}
+                        </Text>
+                      </View>
+                    </Box>
+                  ))}
                 </View>
               </Card>
             ) : null}
           </View>
         )}
       </ScrollView>
+
+      <Pressable
+        onPress={() => rootNavigation?.navigate("Escola")}
+        style={{
+          position: "absolute",
+          right: theme.spacing.xl,
+          bottom: 104,
+        }}
+      >
+        {({ pressed }) => (
+          <View
+            className="h-14 w-14 items-center justify-center rounded-full"
+            style={{
+              backgroundColor: theme.colors.secondary,
+              opacity: pressed ? 0.88 : 1,
+              ...theme.shadows.card,
+            }}
+          >
+            <Ionicons
+              name="headset-outline"
+              size={24}
+              color={theme.colors.buttonText}
+            />
+          </View>
+        )}
+      </Pressable>
     </Screen>
   );
 }

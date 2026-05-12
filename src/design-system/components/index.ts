@@ -16,3 +16,4 @@ export { SectionHeader } from "./SectionHeader";
 export { ShortcutTile } from "./ShortcutTile";
 export { StatusBadge } from "./StatusBadge";
 export { Text } from "./Text";
+export { TimelineItem } from "./TimelineItem";

@@ -12,6 +12,7 @@ import {
   Screen,
   SectionHeader,
   Text,
+  TimelineItem,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
 import { useAsyncData } from "../hooks/useAsyncData";
@@ -48,64 +49,6 @@ function getMealHighlight(value: string) {
   }
 
   return "Boa aceitacao";
-}
-
-function TimelineItem({
-  icon,
-  title,
-  time,
-  description,
-}: {
-  icon: keyof typeof Ionicons.glyphMap;
-  title: string;
-  time: string;
-  description: string;
-}) {
-  const theme = useTheme();
-
-  return (
-    <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
-      <View style={{ alignItems: "center", width: 40 }}>
-        <Box
-          radius="pill"
-          borderColor="border"
-          borderWidth={2}
-          backgroundColor="surface"
-          className="h-10 w-10 items-center justify-center"
-        >
-          <Ionicons name={icon} size={18} color={theme.colors.primary} />
-        </Box>
-        <View
-          style={{
-            flex: 1,
-            width: 2,
-            backgroundColor: "#eddcff",
-            marginTop: theme.spacing.xs,
-          }}
-        />
-      </View>
-
-      <Card
-        style={{
-          flex: 1,
-          padding: theme.spacing.lg,
-          borderRadius: 24,
-          ...theme.shadows.card,
-        }}
-      >
-        <View
-          className="flex-row items-start justify-between gap-3"
-          style={{ marginBottom: theme.spacing.xs }}
-        >
-          <Text variant="headline">{title}</Text>
-          <Text variant="label" color="mutedText">
-            {time}
-          </Text>
-        </View>
-        <Text color="mutedText">{description}</Text>
-      </Card>
-    </View>
-  );
 }
 
 export function DailyReportsScreen() {
@@ -369,6 +312,7 @@ export function DailyReportsScreen() {
                   title="Hora do descanso"
                   time="13:30"
                   description={`${selectedReport.nap} Duracao registrada: ${selectedReport.napDuration}.`}
+                  hideConnector
                 />
               </View>
             </Card>
