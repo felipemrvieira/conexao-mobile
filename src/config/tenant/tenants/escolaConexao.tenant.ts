@@ -10,7 +10,7 @@ export const escolaConexaoTenant: TenantDefinition = {
     primary: "#4B2C76",
     secondary: "#006A6A",
     background: "#FEF7FF",
-    surface: "#F3ECF3",
+    surface: "#FEF7FF",
     text: "#1D1B20",
     mutedText: "#4A4550",
     border: "#D7BAFF",

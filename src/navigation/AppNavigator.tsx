@@ -79,17 +79,7 @@ function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
-    <View
-      style={{
-        borderTopLeftRadius: 32,
-        borderTopRightRadius: 32,
-        shadowColor: "#63448f",
-        shadowOffset: { width: 0, height: -10 },
-        shadowOpacity: 0.08,
-        shadowRadius: 40,
-        elevation: 24,
-      }}
-    >
+    <View style={{ backgroundColor: "transparent" }}>
       <View
         style={{
           backgroundColor: theme.colors.background,
@@ -97,7 +87,7 @@ function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
           borderTopRightRadius: 32,
           overflow: "hidden",
           paddingTop: 8,
-          paddingBottom: Math.max(insets.bottom, 10) + 8,
+          paddingBottom: 8,
           paddingHorizontal: 16,
           flexDirection: "row",
           justifyContent: "space-around",
@@ -151,21 +141,18 @@ function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                   overflow: "hidden",
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: isFocused ? "#4b2c76" : "transparent",
+                  backgroundColor: isFocused ? "#63448f" : "transparent",
                 }}
               >
                 <Ionicons
                   name={isFocused ? meta.icon : meta.iconOutline}
                   size={20}
-                  color={
-                    // on-primary-container (#ba98ea) over dark pill; outline (#7b7581) when inactive
-                    isFocused ? "#ba98ea" : "#7b7581"
-                  }
+                  color={isFocused ? "#d8bcff" : "#7b7581"}
                 />
                 <Text
                   style={{
                     marginTop: 2,
-                    color: isFocused ? "#ba98ea" : "#7b7581",
+                    color: isFocused ? "#d8bcff" : "#7b7581",
                     fontSize: 11,
                     lineHeight: 16,
                     fontWeight: "700",
@@ -373,7 +360,7 @@ export function AppNavigator() {
         colors: {
           ...DefaultTheme.colors,
           background: theme.colors.background,
-          card: theme.colors.background,
+          card: "transparent",
           border: theme.colors.border,
           primary: theme.colors.primary,
           text: theme.colors.text,

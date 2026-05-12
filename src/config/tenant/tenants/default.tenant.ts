@@ -10,7 +10,7 @@ export const defaultTenant: TenantDefinition = {
     primary: "#4B2C76",
     secondary: "#006A6A",
     background: "#FEF7FF",
-    surface: "#F7F1F8",
+    surface: "#FEF7FF",
     text: "#1D1B20",
     mutedText: "#5A5460",
     border: "#D7CDE0",
