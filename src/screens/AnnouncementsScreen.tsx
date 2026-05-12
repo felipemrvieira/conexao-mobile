@@ -9,6 +9,7 @@ import {
   ErrorState,
   LoadingState,
   Screen,
+  StatusBadge,
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
@@ -162,31 +163,12 @@ export function AnnouncementsScreen() {
               }}
             >
               <View className="flex-row items-center justify-between">
-                <Box
-                  radius="pill"
-                  style={{
-                    backgroundColor: getPriorityTone(selectedAnnouncement.priority)
-                      .background,
-                    paddingHorizontal: theme.spacing.md,
-                    paddingVertical: theme.spacing.xs,
-                  }}
-                >
-                  <View className="flex-row items-center gap-2">
-                    <Ionicons
-                      name={getPriorityTone(selectedAnnouncement.priority).icon}
-                      size={16}
-                      color={getPriorityTone(selectedAnnouncement.priority).color}
-                    />
-                    <Text
-                      variant="label"
-                      style={{
-                        color: getPriorityTone(selectedAnnouncement.priority).color,
-                      }}
-                    >
-                      {formatPriority(selectedAnnouncement.priority)}
-                    </Text>
-                  </View>
-                </Box>
+                <StatusBadge
+                  label={formatPriority(selectedAnnouncement.priority)}
+                  icon={getPriorityTone(selectedAnnouncement.priority).icon}
+                  backgroundColor={getPriorityTone(selectedAnnouncement.priority).background}
+                  color={getPriorityTone(selectedAnnouncement.priority).color}
+                />
 
                 <Text variant="label" color="mutedText">
                   {formatDate(selectedAnnouncement.publishedAt)}

@@ -4,6 +4,7 @@ import { currentTenant } from "../config/tenant/currentTenant";
 import {
   Box,
   Card,
+  EditorialPoster,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -114,58 +115,14 @@ function PhotoPlaceholder({
   const theme = useTheme();
 
   return (
-    <Box
-      radius="xl"
-      style={{
-        height,
-        overflow: "hidden",
-        backgroundColor: theme.colors.primary,
-      }}
-    >
-      <Box
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundColor: "rgba(255,255,255,0.08)",
-        }}
-      />
-      <Box
-        style={{
-          position: "absolute",
-          top: -32,
-          right: -12,
-          width: 148,
-          height: 148,
-          borderRadius: 999,
-          backgroundColor: "rgba(111,247,246,0.22)",
-        }}
-      />
-      <Box
-        style={{
-          position: "absolute",
-          bottom: -24,
-          left: -16,
-          width: 124,
-          height: 124,
-          borderRadius: 999,
-          backgroundColor: "rgba(255,224,135,0.24)",
-        }}
-      />
-      <Box
-        style={{
-          flex: 1,
-          justifyContent: "flex-end",
-          paddingHorizontal: theme.spacing.xl,
-          paddingVertical: theme.spacing.xl,
-        }}
-        gap="xs"
-      >
-        <Text variant="headline" style={{ color: theme.colors.buttonText }}>
-          {title}
-        </Text>
-        <Text style={{ color: "rgba(255,255,255,0.86)" }}>{subtitle}</Text>
-      </Box>
-    </Box>
+    <EditorialPoster
+      minHeight={height}
+      backgroundColor={theme.colors.primary}
+      title={title}
+      subtitle={subtitle}
+      topRightBlobColor="rgba(111,247,246,0.22)"
+      bottomLeftBlobColor="rgba(255,224,135,0.24)"
+    />
   );
 }
 
@@ -180,6 +137,7 @@ export function SchoolInfoScreen() {
   return (
     <Screen padded={false}>
       <ScrollView
+        className="flex-1"
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
           paddingVertical: theme.spacing.lg,
@@ -202,16 +160,9 @@ export function SchoolInfoScreen() {
               height={280}
             />
 
-            <View style={{ gap: theme.spacing.lg }}>
+            <View className="gap-4">
               <Card>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    alignItems: "flex-start",
-                    gap: theme.spacing.md,
-                  }}
-                >
+                <View className="flex-row items-start justify-between gap-3">
                   <Box gap="xs" style={{ flex: 1 }}>
                     <Text variant="label" color="secondary">
                       Lideranca pedagogica
@@ -246,7 +197,7 @@ export function SchoolInfoScreen() {
                   title="Canais de contato"
                   description="Acesso rapido aos principais pontos de relacionamento com a escola."
                 />
-                <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+                <View className="flex-row gap-2">
                   <ActionTile icon="call" label="Ligar" />
                   <ActionTile icon="logo-whatsapp" label="WhatsApp" tone="secondary" />
                   <ActionTile icon="mail" label="E-mail" />
@@ -314,12 +265,12 @@ export function SchoolInfoScreen() {
                 title="Acompanhe nossa presenca"
                 description="Espacos pensados para aproximar familias, escola e rotina institucional."
               />
-              <View style={{ flexDirection: "row", justifyContent: "center", gap: theme.spacing.lg }}>
+              <View className="flex-row justify-center gap-4">
                 <SocialTile icon="camera" label="Galeria" />
                 <SocialTile icon="play-circle" label="Videos" />
                 <SocialTile icon="people" label="Comunidade" />
               </View>
-              <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+              <View className="flex-row gap-2">
                 <PhotoPlaceholder
                   title="Vivencias"
                   subtitle="Rotina afetiva e investigativa."

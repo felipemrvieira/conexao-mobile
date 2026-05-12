@@ -8,6 +8,7 @@ import {
   EmptyState,
   ErrorState,
   LoadingState,
+  MetricTile,
   Screen,
   SectionHeader,
   Text,
@@ -49,54 +50,6 @@ function getMealHighlight(value: string) {
   return "Boa aceitacao";
 }
 
-function StatTile({
-  icon,
-  iconColor,
-  iconBackground,
-  label,
-  value,
-}: {
-  icon: keyof typeof Ionicons.glyphMap;
-  iconColor: string;
-  iconBackground: string;
-  label: string;
-  value: string;
-}) {
-  const theme = useTheme();
-
-  return (
-    <Card
-      style={{
-        flex: 1,
-        minWidth: 148,
-        borderRadius: 28,
-        padding: theme.spacing.lg,
-      }}
-    >
-      <Box gap="sm" style={{ alignItems: "center" }}>
-        <Box
-          radius="lg"
-          style={{
-            width: 48,
-            height: 48,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: iconBackground,
-          }}
-        >
-          <Ionicons name={icon} size={24} color={iconColor} />
-        </Box>
-        <Text variant="label" color="mutedText" align="center">
-          {label}
-        </Text>
-        <Text variant="headline" align="center">
-          {value}
-        </Text>
-      </Box>
-    </Card>
-  );
-}
-
 function TimelineItem({
   icon,
   title,
@@ -111,29 +64,14 @@ function TimelineItem({
   const theme = useTheme();
 
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        gap: theme.spacing.md,
-      }}
-    >
-      <View
-        style={{
-          alignItems: "center",
-          width: 40,
-        }}
-      >
+    <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
+      <View style={{ alignItems: "center", width: 40 }}>
         <Box
           radius="pill"
           borderColor="border"
           borderWidth={2}
           backgroundColor="surface"
-          style={{
-            width: 40,
-            height: 40,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
+          className="h-10 w-10 items-center justify-center"
         >
           <Ionicons name={icon} size={18} color={theme.colors.primary} />
         </Box>
@@ -156,13 +94,8 @@ function TimelineItem({
         }}
       >
         <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            gap: theme.spacing.md,
-            marginBottom: theme.spacing.xs,
-          }}
+          className="flex-row items-start justify-between gap-3"
+          style={{ marginBottom: theme.spacing.xs }}
         >
           <Text variant="headline">{title}</Text>
           <Text variant="label" color="mutedText">
@@ -192,6 +125,7 @@ export function DailyReportsScreen() {
   return (
     <Screen padded={false}>
       <ScrollView
+        className="flex-1"
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
           paddingTop: theme.spacing.lg,
@@ -199,7 +133,7 @@ export function DailyReportsScreen() {
           gap: theme.spacing.xl,
         }}
       >
-        <Box gap="md">
+        <Box className="gap-3">
           <SectionHeader
             eyebrow="Acompanhamento diario"
             title="Rotina de hoje"
@@ -239,21 +173,15 @@ export function DailyReportsScreen() {
           />
         ) : (
           <>
-            <View style={{ gap: theme.spacing.lg }}>
+            <View className="gap-4">
               <Card
+                className="overflow-hidden"
                 style={{
-                  overflow: "hidden",
                   borderRadius: 32,
                   padding: 0,
                 }}
               >
-                <View
-                  style={{
-                    minHeight: 248,
-                    flexDirection: "row",
-                    flexWrap: "wrap",
-                  }}
-                >
+                <View className="flex-row flex-wrap" style={{ minHeight: 248 }}>
                   <View
                     style={{
                       flexBasis: "48%",
@@ -296,9 +224,9 @@ export function DailyReportsScreen() {
                       }}
                     >
                       <Box
+                        className="self-start"
                         radius="pill"
                         style={{
-                          alignSelf: "flex-start",
                           backgroundColor: "#ffe087",
                           paddingHorizontal: theme.spacing.md,
                           paddingVertical: theme.spacing.xs,
@@ -310,13 +238,12 @@ export function DailyReportsScreen() {
                       </Box>
 
                       <View
+                        className="items-center justify-center"
                         style={{
                           width: 128,
                           height: 128,
                           borderRadius: 32,
                           backgroundColor: theme.colors.background,
-                          alignItems: "center",
-                          justifyContent: "center",
                           ...theme.shadows.card,
                         }}
                       >
@@ -330,12 +257,12 @@ export function DailyReportsScreen() {
                   </View>
 
                   <View
+                    className="gap-3"
                     style={{
                       flex: 1,
                       minWidth: 220,
                       padding: theme.spacing.xl,
                       justifyContent: "center",
-                      gap: theme.spacing.md,
                     }}
                   >
                     <Text variant="headline">{selectedReport.studentName}</Text>
@@ -354,7 +281,7 @@ export function DailyReportsScreen() {
                       "{selectedReport.highlight}"
                     </Text>
                     <Box
-                      gap="xs"
+                      className="gap-1"
                       radius="lg"
                       style={{
                         backgroundColor: "#e8fbfb",
@@ -384,42 +311,38 @@ export function DailyReportsScreen() {
               </Card>
 
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.md }}>
-                <StatTile
+                <MetricTile
                   icon="restaurant"
-                  iconColor={theme.colors.primary}
-                  iconBackground={"#ffdad6"}
                   label="Alimentacao"
                   value={getMealHighlight(selectedReport.meals)}
+                  accent="#ffdad6"
                 />
-                <StatTile
+                <MetricTile
                   icon="cloud"
-                  iconColor={theme.colors.primary}
-                  iconBackground={"#6ff7f6"}
                   label="Sono"
                   value={selectedReport.napDuration}
+                  accent="#6ff7f6"
                 />
-                <StatTile
+                <MetricTile
                   icon="water"
-                  iconColor={theme.colors.primary}
-                  iconBackground={"#eddcff"}
                   label="Entrada"
                   value={selectedReport.arrivalTime}
+                  accent="#eddcff"
                 />
-                <StatTile
+                <MetricTile
                   icon="happy"
-                  iconColor={theme.colors.primary}
-                  iconBackground={"#ffe087"}
                   label="Humor"
                   value={getMoodLabel(selectedReport.mood)}
+                  accent="#ffe087"
                 />
               </View>
             </View>
 
             <Card
+              className="gap-4"
               style={{
                 borderRadius: 32,
                 padding: theme.spacing.xl,
-                gap: theme.spacing.lg,
               }}
             >
               <SectionHeader
@@ -428,7 +351,7 @@ export function DailyReportsScreen() {
                 description="Eventos mais importantes do dia em uma leitura simples para as familias."
               />
 
-              <View style={{ gap: theme.spacing.lg }}>
+              <View className="gap-4">
                 <TimelineItem
                   icon="sunny"
                   title="Entrada na escola"
@@ -461,10 +384,7 @@ export function DailyReportsScreen() {
                 const active = selectedReport.id === item.id;
 
                 return (
-                  <Pressable
-                    key={item.id}
-                    onPress={() => setSelectedReportId(item.id)}
-                  >
+                  <Pressable key={item.id} onPress={() => setSelectedReportId(item.id)}>
                     {({ pressed }) => (
                       <Card
                         active={active}
@@ -474,14 +394,7 @@ export function DailyReportsScreen() {
                           gap: theme.spacing.md,
                         }}
                       >
-                        <View
-                          style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            alignItems: "flex-start",
-                            gap: theme.spacing.md,
-                          }}
-                        >
+                        <View className="flex-row items-start justify-between gap-3">
                           <View style={{ flex: 1, gap: theme.spacing.xs }}>
                             <Text variant="headline">{item.studentName}</Text>
                             <Text variant="label" color="mutedText">
@@ -492,9 +405,7 @@ export function DailyReportsScreen() {
                           <Box
                             radius="pill"
                             style={{
-                              backgroundColor: active
-                                ? "#eddcff"
-                                : theme.colors.background,
+                              backgroundColor: active ? "#eddcff" : theme.colors.background,
                               paddingHorizontal: theme.spacing.md,
                               paddingVertical: theme.spacing.xs,
                             }}
@@ -510,7 +421,7 @@ export function DailyReportsScreen() {
 
                         <Text color="mutedText">{item.highlight}</Text>
 
-                        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.sm }}>
+                        <View className="flex-row flex-wrap gap-2">
                           {[
                             `Alimentacao: ${getMealHighlight(item.meals)}`,
                             `Sono: ${item.napDuration}`,

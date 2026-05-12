@@ -5,8 +5,10 @@ import {
   Box,
   Button,
   Card,
+  EditorialPoster,
   EmptyState,
   ErrorState,
+  IconDetailRow,
   LoadingState,
   Screen,
   SectionHeader,
@@ -110,6 +112,7 @@ export function CalendarScreen() {
   return (
     <Screen padded={false}>
       <ScrollView
+        className="flex-1"
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
           paddingTop: theme.spacing.lg,
@@ -117,21 +120,14 @@ export function CalendarScreen() {
           gap: theme.spacing.xl,
         }}
       >
-        <Box gap="md">
+        <Box className="gap-3">
           <SectionHeader
             eyebrow="Planejamento escolar"
             title={loading || !selectedEvent ? "Agenda" : formatMonthLabel(selectedEvent.date)}
             description="Eventos, vivencias e encontros organizados em uma leitura mais calorosa para as familias."
           />
 
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: theme.spacing.md,
-            }}
-          >
+          <View className="flex-row items-center justify-between gap-3">
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -154,16 +150,13 @@ export function CalendarScreen() {
               />
             </ScrollView>
 
-            <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+            <View className="flex-row gap-2">
               {["chevron-back", "chevron-forward"].map((icon) => (
                 <Box
                   key={icon}
+                  className="h-10 w-10 items-center justify-center"
                   radius="pill"
                   style={{
-                    width: 40,
-                    height: 40,
-                    alignItems: "center",
-                    justifyContent: "center",
                     backgroundColor: theme.colors.background,
                     borderWidth: 1,
                     borderColor: theme.colors.border,
@@ -195,6 +188,7 @@ export function CalendarScreen() {
                   >
                     {({ pressed }) => (
                       <View
+                        className="items-center justify-center"
                         style={{
                           width: 64,
                           height: 96,
@@ -248,140 +242,79 @@ export function CalendarScreen() {
         ) : (
           <>
             <Card
+              className="overflow-hidden"
               style={{
-                overflow: "hidden",
                 borderRadius: 32,
                 padding: 0,
               }}
             >
-              <View
-                style={{
-                  height: 192,
-                  backgroundColor: "#eddcff",
-                  justifyContent: "space-between",
-                  padding: theme.spacing.xl,
-                }}
-              >
-                <Box
-                  radius="pill"
-                  style={{
-                    alignSelf: "flex-start",
-                    backgroundColor: theme.colors.secondary,
-                    paddingHorizontal: theme.spacing.md,
-                    paddingVertical: theme.spacing.xs,
-                  }}
-                >
-                  <Text variant="label" color="text">
-                    {selectedEvent.category}
-                  </Text>
-                </Box>
+              <EditorialPoster
+                minHeight={192}
+                backgroundColor="#eddcff"
+                badgeLabel={selectedEvent.category}
+                badgeBackgroundColor={theme.colors.secondary}
+                badgeTextColor={theme.colors.buttonText}
+                topRightBlobColor="rgba(111,247,246,0.24)"
+                bottomLeftBlobColor="rgba(255,255,255,0.28)"
+                footer={(
+                  <View className="flex-row items-end justify-between gap-3">
+                    <View
+                      className="items-center justify-center"
+                      style={{
+                        width: 88,
+                        height: 88,
+                        borderRadius: 28,
+                        backgroundColor: theme.colors.background,
+                        ...theme.shadows.card,
+                      }}
+                    >
+                      <Ionicons
+                        name={getCategoryVisual(selectedEvent.category).icon}
+                        size={38}
+                        color={theme.colors.primary}
+                      />
+                    </View>
 
-                <View
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    alignItems: "flex-end",
-                    gap: theme.spacing.md,
-                  }}
-                >
-                  <View
-                    style={{
-                      width: 88,
-                      height: 88,
-                      borderRadius: 28,
-                      backgroundColor: theme.colors.background,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      ...theme.shadows.card,
-                    }}
-                  >
-                    <Ionicons
-                      name={getCategoryVisual(selectedEvent.category).icon}
-                      size={38}
-                      color={theme.colors.primary}
-                    />
+                    <Box
+                      radius="lg"
+                      className="items-center"
+                      style={{
+                        backgroundColor: theme.colors.background,
+                        paddingHorizontal: theme.spacing.md,
+                        paddingVertical: theme.spacing.sm,
+                      }}
+                    >
+                      <Text variant="headline">{formatTime(selectedEvent.date)}</Text>
+                      <Text variant="label" color="mutedText">
+                        {formatStatus(selectedEvent.status)}
+                      </Text>
+                    </Box>
                   </View>
+                )}
+              />
 
-                  <Box
-                    radius="lg"
-                    style={{
-                      backgroundColor: theme.colors.background,
-                      paddingHorizontal: theme.spacing.md,
-                      paddingVertical: theme.spacing.sm,
-                      alignItems: "center",
-                    }}
-                  >
-                    <Text variant="headline">{formatTime(selectedEvent.date)}</Text>
-                    <Text variant="label" color="mutedText">
-                      {formatStatus(selectedEvent.status)}
-                    </Text>
-                  </Box>
-                </View>
-              </View>
-
-              <View
-                style={{
-                  padding: theme.spacing.xl,
-                  gap: theme.spacing.md,
-                }}
-              >
+              <View className="gap-3" style={{ padding: theme.spacing.xl }}>
                 <Text variant="headline">{selectedEvent.title}</Text>
                 <Text color="mutedText">
                   Encontro em destaque para acompanhamento rapido das familias e organizacao do dia escolar.
                 </Text>
 
-                <View style={{ gap: theme.spacing.sm }}>
-                  {[
-                    {
-                      icon: "location",
-                      label: "Local",
-                      value: selectedEvent.location,
-                    },
-                    {
-                      icon: "people",
-                      label: "Publico",
-                      value: selectedEvent.audience,
-                    },
-                    {
-                      icon: "sparkles",
-                      label: "Responsavel",
-                      value: selectedEvent.host,
-                    },
-                  ].map((row) => (
-                    <View
-                      key={row.label}
-                      style={{
-                        flexDirection: "row",
-                        alignItems: "center",
-                        gap: theme.spacing.sm,
-                      }}
-                    >
-                      <Box
-                        radius="lg"
-                        style={{
-                          width: 36,
-                          height: 36,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          backgroundColor: theme.colors.background,
-                          borderWidth: 1,
-                          borderColor: theme.colors.border,
-                        }}
-                      >
-                        <Ionicons
-                          name={row.icon as keyof typeof Ionicons.glyphMap}
-                          size={16}
-                          color={theme.colors.primary}
-                        />
-                      </Box>
-                      <View style={{ flex: 1 }}>
-                        <Text variant="label" color="mutedText">
-                          {row.label}
-                        </Text>
-                        <Text>{row.value}</Text>
-                      </View>
-                    </View>
-                  ))}
+                <View className="gap-2">
+                  <IconDetailRow
+                    icon="location"
+                    label="Local"
+                    value={selectedEvent.location}
+                  />
+                  <IconDetailRow
+                    icon="people"
+                    label="Publico"
+                    value={selectedEvent.audience}
+                  />
+                  <IconDetailRow
+                    icon="sparkles"
+                    label="Responsavel"
+                    value={selectedEvent.host}
+                  />
                 </View>
 
                 <Button title="Confirmar presenca" variant="primary" />
@@ -389,14 +322,7 @@ export function CalendarScreen() {
             </Card>
 
             <Box gap="md">
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: theme.spacing.md,
-                }}
-              >
+              <View className="flex-row items-center justify-between gap-3">
                 <SectionHeader
                   eyebrow="Agenda do dia"
                   title="Eventos planejados"
@@ -417,10 +343,8 @@ export function CalendarScreen() {
                     {({ pressed }) => (
                       <Card
                         active={active}
+                        className="flex-row items-center gap-4"
                         style={{
-                          flexDirection: "row",
-                          alignItems: "center",
-                          gap: theme.spacing.md,
                           padding: theme.spacing.lg,
                           borderRadius: 28,
                           opacity: pressed ? 0.9 : 1,
@@ -428,11 +352,8 @@ export function CalendarScreen() {
                       >
                         <Box
                           radius="lg"
+                          className="h-16 w-16 items-center justify-center"
                           style={{
-                            width: 64,
-                            height: 64,
-                            alignItems: "center",
-                            justifyContent: "center",
                             backgroundColor: visual.background,
                           }}
                         >
@@ -443,7 +364,7 @@ export function CalendarScreen() {
                           />
                         </Box>
 
-                        <View style={{ flex: 1, gap: 2 }}>
+                        <View className="flex-1" style={{ gap: 2 }}>
                           <Text variant="headline">{item.title}</Text>
                           <Text variant="label" color="mutedText">
                             {item.location}
@@ -451,7 +372,7 @@ export function CalendarScreen() {
                           <Text color="mutedText">{item.category}</Text>
                         </View>
 
-                        <View style={{ alignItems: "flex-end", gap: 4 }}>
+                        <View className="items-end" style={{ gap: 4 }}>
                           <Text variant="headline" color="primary">
                             {formatTime(item.date)}
                           </Text>

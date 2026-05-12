@@ -876,6 +876,215 @@ Proximos passos:
 - documentar o uso combinado de `className` e `theme`
 - decidir quais componentes editoriais devem ser promovidos ao DS
 
+### Sessao 028 — Passe fino de consistencia em Agenda e Rotina
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- ajustadas `Agenda` e `Rotina` para usar melhor a nova base hibrida de `NativeWind`
+- reduzida parte da verbosidade de layout com `className` sem alterar dados, fluxos ou interacoes
+- preservada a mesma direcao editorial ja aplicada nas duas telas
+
+Arquivos criados/alterados:
+- `src/screens/CalendarScreen.tsx`
+- `src/screens/DailyReportsScreen.tsx`
+
+Decisoes tomadas:
+- usar `className` sobretudo em alinhamento, distribuicao e agrupamento visual
+- manter estilos dinamicos e superficies dependentes do tenant em `style`
+- tratar esta etapa como limpeza de consistencia, e nao como nova rodada de redesign
+
+Pendencias:
+- documentar a convencao de uso hibrido em um guia curto para o projeto
+- avaliar se heros, stat tiles e metadata rows merecem extração para componentes compartilhados
+- revisar `Escola`, `Perfil` e `Galeria` sob o mesmo criterio de limpeza de composicao
+
+Proximos passos:
+- fazer o mesmo passe fino nos modulos da stack `Escola`
+- consolidar os blocos editoriais que se repetem
+- decidir o ponto certo para formalizar novos componentes no design system
+
+### Sessao 029 — Passe fino de consistencia na stack Escola
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- aplicado o mesmo criterio de limpeza de composicao em `Galeria`, `Perfil da crianca`, `Central da escola` e `Atividades pedagogicas`
+- ampliado o uso hibrido de `className` para agrupamentos, alinhamentos e wrappers recorrentes
+- preservadas estrutura visual, interacoes locais e contratos atuais dos modulos
+
+Arquivos criados/alterados:
+- `src/screens/GalleryScreen.tsx`
+- `src/screens/StudentProfileScreen.tsx`
+- `src/screens/SchoolInfoScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+
+Decisoes tomadas:
+- manter a stack `Escola` coerente com a base editorial ja aplicada aos modulos centrais
+- usar `className` como simplificador de composicao, sem transformar cores/branding em utilitarios fixos
+- tratar esta etapa como refinamento de implementacao e nao como nova traducao de artefatos
+
+Pendencias:
+- revisar se alguns blocos recorrentes da stack `Escola` ja justificam extracao para o design system
+- documentar a convencao hibrida em um guia objetivo para o projeto
+- avaliar um proximo passe exclusivamente de polimento visual e espacamento global
+
+Proximos passos:
+- consolidar componentes editoriais compartilhados quando a repeticao estiver mais clara
+- revisar `AppTopBar` e `BottomTabs` com o mesmo criterio de consistencia fina
+- decidir a proxima etapa entre documentacao de convencoes ou extracao de componentes
+
+### Sessao 030 — Extracao inicial de componentes editoriais compartilhados
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- promovidos para o design system tres blocos editoriais que ja estavam repetindo entre modulos
+- reduzida duplicacao em `Agenda`, `Atividades pedagogicas` e `Perfil da crianca`
+- mantida a abordagem hibrida entre `className`, `style` e `theme` sem endurecer o branding
+
+Arquivos criados/alterados:
+- `src/design-system/components/StatusBadge.tsx`
+- `src/design-system/components/IconDetailRow.tsx`
+- `src/design-system/components/EditorialActionCard.tsx`
+- `src/design-system/components/index.ts`
+- `src/screens/CalendarScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+- `src/screens/StudentProfileScreen.tsx`
+
+Decisoes tomadas:
+- extrair apenas os blocos cuja repeticao ja ficou objetiva no codigo
+- evitar uma biblioteca editorial grande demais antes de observar mais estabilidade visual
+- usar o DS para concentrar componentes de interface e manter as telas mais leves
+
+Pendencias:
+- avaliar se posters/hero cards tambem devem virar componentes compartilhados
+- documentar oficialmente a convencao entre componentes editoriais e componentes base
+- revisar se a stack `Escola` ainda tem mais pontos de duplicacao relevantes
+
+Proximos passos:
+- revisar `Home`, `Avisos`, `Agenda` e `Rotina` para identificar a proxima leva de extracoes
+- decidir quando `AppTopBar` e `BottomTabs` entram no mesmo movimento de consolidacao
+- preparar uma documentacao curta de uso dos novos componentes do DS
+
+### Sessao 031 — Segunda leva de componentes compartilhados para modulos centrais
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- extraidos componentes de atalho e metrica para reduzir repeticao entre `Home` e `Rotina`
+- aplicado `StatusBadge` em `Avisos` para eliminar implementacao manual duplicada
+- reforcado o movimento de consolidacao do DS sem alterar a estrutura funcional das telas
+
+Arquivos criados/alterados:
+- `src/design-system/components/ShortcutTile.tsx`
+- `src/design-system/components/MetricTile.tsx`
+- `src/design-system/components/index.ts`
+- `src/screens/HomeScreen.tsx`
+- `src/screens/DailyReportsScreen.tsx`
+- `src/screens/AnnouncementsScreen.tsx`
+
+Decisoes tomadas:
+- extrair primeiro os componentes que aparecem nos modulos centrais, por serem mais reutilizados e mais sensiveis visualmente
+- manter `MetricTile` simples e flexivel o suficiente para Home e Rotina
+- usar `StatusBadge` como padrao unico para sinalizacao de status e prioridade
+
+Pendencias:
+- avaliar se `TimelineItem` e hero editorial ja estao maduros para extracao
+- revisar se `ShortcutTile` deve suportar mais variacoes de densidade e layout
+- documentar a intencao de cada componente editorial novo
+
+Proximos passos:
+- decidir se a proxima extracao sera hero/poster ou timeline
+- revisar `AppTopBar` e `BottomTabs` como candidatos a refinamento/extração
+- preparar um pequeno guia interno de uso dos componentes editoriais
+
+### Sessao 032 — Extracao do poster editorial compartilhado
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- extraido um poster editorial reutilizavel para consolidar o hero visual de modulos com destaque principal
+- aplicado o novo componente em `Agenda` e `Atividades pedagogicas`
+- reduzida duplicacao de blobs decorativos, selo superior e composicao visual de destaque
+
+Arquivos criados/alterados:
+- `src/design-system/components/EditorialPoster.tsx`
+- `src/design-system/components/index.ts`
+- `src/screens/CalendarScreen.tsx`
+- `src/screens/PedagogicalActivitiesScreen.tsx`
+
+Decisoes tomadas:
+- tratar o poster editorial como bloco visual independente, e nao como card completo, para preservar flexibilidade entre modulos
+- manter layout e espacamento em `className`/`style`, com branding e contraste ainda controlados pelo theme
+- começar a consolidacao pelos modulos onde o hero visual ja estava mais estavel
+
+Pendencias:
+- avaliar se `Galeria`, `Escola` e `Rotina` tambem devem migrar para o mesmo poster compartilhado
+- decidir se `TimelineItem` merece extracao na proxima rodada
+- documentar a convencao de uso entre componentes editoriais e componentes base
+
+Proximos passos:
+- aplicar o poster editorial onde a composicao visual equivalente ja existe
+- revisar a repeticao restante de cards de lista e timeline
+- preparar uma documentacao curta de uso dos componentes editoriais do DS
+
+### Sessao 033 — Expansao do poster editorial para modulos visuais e institucionais
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- aplicado o `EditorialPoster` tambem em `Galeria` e `Central da escola`
+- reduzida nova duplicacao de placeholders/hero cards com blobs decorativos e fechamento editorial
+- mantida `Rotina diaria` fora desta extracao por usar um split layout mais especifico
+
+Arquivos criados/alterados:
+- `src/screens/GalleryScreen.tsx`
+- `src/screens/SchoolInfoScreen.tsx`
+
+Decisoes tomadas:
+- usar o poster compartilhado apenas onde a composicao visual ja era equivalente, evitando forcar abstracao em layouts diferentes
+- preservar helpers locais quando ainda agregam sem criar nova duplicacao significativa
+- consolidar primeiro os modulos com hero visual puro antes de decidir sobre timeline ou cards compostos
+
+Pendencias:
+- avaliar se `Rotina diaria` merece um componente proprio para split hero
+- revisar se `Avisos` e `Home` tem cards editoriais maduros o suficiente para nova extracao
+- documentar a diferenca entre `EditorialPoster` e `EditorialActionCard`
+
+Proximos passos:
+- decidir entre extrair `TimelineItem` ou formalizar o guia de uso dos componentes editoriais
+- revisar a repeticao restante em cards de destaque e listas interativas
+- consolidar a documentacao da convencao `theme + className + componentes editoriais`
+
+### Sessao 034 — Guia de convencoes de UI
+
+Data: 2026-05-12
+Status: concluida
+Resumo:
+- criado um guia objetivo para a convencao hibrida de UI do projeto
+- documentado quando usar `theme`, `className`, componentes base e componentes editoriais
+- ligado o novo guia ao `RUNBOOK` para facilitar consulta nas proximas iteracoes
+
+Arquivos criados/alterados:
+- `docs/UI_CONVENTIONS.md`
+- `docs/RUNBOOK.md`
+
+Decisoes tomadas:
+- manter a convencao como documento curto, operacional e centrado na implementacao real do app
+- tratar os HTMLs do Stitch como referencia visual, nao como template de traducao literal
+- registrar a heuristica de extracao para evitar componentes editoriais cedo demais
+
+Pendencias:
+- decidir se `TimelineItem` sera o proximo componente editorial compartilhado
+- revisar se `Home` e `Avisos` ainda escondem padroes repetidos suficientes para nova extracao
+- avaliar se o guia precisa de exemplos de codigo em uma proxima rodada
+
+Proximos passos:
+- decidir entre extrair `TimelineItem` ou revisar repeticao restante de cards de destaque
+- seguir refinando a biblioteca editorial conforme repeticao real aparecer
+- manter `docs/UI_CONVENTIONS.md` atualizado a cada nova camada compartilhada do DS
+
 ### A fazer
 
 - criar telas reais dos modulos

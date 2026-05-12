@@ -11,7 +11,9 @@ import {
   ErrorState,
   LoadingState,
   Logo,
+  MetricTile,
   Screen,
+  ShortcutTile,
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
@@ -92,94 +94,6 @@ function formatEventDate(value: string) {
   });
 }
 
-function ShortcutCard({
-  label,
-  icon,
-  accent,
-  onPress,
-}: {
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  accent: string;
-  onPress?: () => void;
-}) {
-  const theme = useTheme();
-
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={!onPress}
-      className="w-[48%]"
-    >
-      {({ pressed }) => (
-        <Card
-          style={{
-            borderRadius: 32,
-            opacity: pressed ? 0.88 : 1,
-            alignItems: "center",
-            justifyContent: "center",
-            paddingVertical: theme.spacing.xl,
-            paddingHorizontal: theme.spacing.md,
-            gap: theme.spacing.sm,
-          }}
-        >
-          <View
-            className="h-14 w-14 items-center justify-center rounded-full"
-            style={{ backgroundColor: accent }}
-          >
-            <Ionicons name={icon} size={28} color={theme.colors.primary} />
-          </View>
-          <Text variant="label" align="center">
-            {label}
-          </Text>
-        </Card>
-      )}
-    </Pressable>
-  );
-}
-
-function RoutineMetric({
-  label,
-  value,
-  icon,
-  accent,
-}: {
-  label: string;
-  value: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  accent: string;
-}) {
-  const theme = useTheme();
-
-  return (
-    <View
-      className="min-w-[180px] flex-1 flex-row items-center gap-4 rounded-[24px]"
-      style={{
-        backgroundColor: "#f3ecf3",
-        paddingHorizontal: theme.spacing.lg,
-        paddingVertical: theme.spacing.lg,
-      }}
-    >
-      <View
-        className="h-12 w-12 items-center justify-center rounded-full"
-        style={{ backgroundColor: accent }}
-      >
-        <Ionicons name={icon} size={22} color={theme.colors.primary} />
-      </View>
-      <View className="flex-1">
-        <Text
-          variant="label"
-          color="mutedText"
-          style={{ textTransform: "uppercase" }}
-        >
-          {label}
-        </Text>
-        <Text variant="headline">{value}</Text>
-      </View>
-    </View>
-  );
-}
-
 export function HomeScreen() {
   const theme = useTheme();
   const navigation =
@@ -257,7 +171,7 @@ export function HomeScreen() {
             }
 
             return (
-              <ShortcutCard
+              <ShortcutTile
                 key={moduleKey}
                 label={moduleLabels[moduleKey]}
                 icon={icon}
@@ -395,23 +309,26 @@ export function HomeScreen() {
                 </View>
 
                 <View className="flex-row flex-wrap gap-4">
-                  <RoutineMetric
+                  <MetricTile
                     label="Alimentacao"
                     value="Excelente"
                     icon="restaurant"
                     accent="#6ff7f6"
+                    minWidth={180}
                   />
-                  <RoutineMetric
+                  <MetricTile
                     label="Sono"
                     value={latestReport.napDuration}
                     icon="moon"
                     accent="#d7baff"
+                    minWidth={180}
                   />
-                  <RoutineMetric
+                  <MetricTile
                     label="Humor"
                     value="Radiante"
                     icon="happy"
                     accent="#ffe087"
+                    minWidth={180}
                   />
                 </View>
               </Card>

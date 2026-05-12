@@ -35,6 +35,12 @@ src/
 docs/
 ```
 
+Documentacao complementar:
+
+- `docs/WHITE_LABEL.md`
+- `docs/DEV_LOG.md`
+- `docs/UI_CONVENTIONS.md`
+
 ## Instalacao
 
 ```bash
@@ -199,6 +205,13 @@ Quando a alteracao for compartilhada:
 - preferir `src/services/`
 - preferir `src/navigation/`
 
+Para UI e composicao:
+
+- consultar `docs/UI_CONVENTIONS.md`
+- usar `theme` para branding e tokens semanticos
+- usar `className` para layout e estrutura
+- preferir componentes editoriais do DS antes de duplicar blocos visuais
+
 ## Status operacional
 
 Status atual: funcional como fundacao local
@@ -241,6 +254,7 @@ Riscos conhecidos:
 - `Agenda` agora usa calendario horizontal, destaque de proximo evento e lista diaria mais forte
 - `Inicio` agora esta mais proximo do artefato editorial, com greeting, atalhos e cards centrais reorganizados
 - `Avisos` agora segue melhor a estrutura do Stitch, com destaque principal e cards regulares por categoria
+- a base agora tem uma convencao documentada para a abordagem hibrida `theme + className + componentes editoriais`
 
 ## Troubleshooting rapido
 

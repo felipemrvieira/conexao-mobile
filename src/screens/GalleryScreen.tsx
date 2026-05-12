@@ -5,6 +5,7 @@ import {
   Box,
   Button,
   Card,
+  EditorialPoster,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -59,72 +60,17 @@ function AlbumPoster({
   const palette = getAlbumPalette(index, theme);
 
   return (
-    <Box
-      radius="xl"
-      style={{
-        overflow: "hidden",
-        minHeight: large ? 240 : 220,
-        backgroundColor: palette.background,
-      }}
-    >
-      <Box
-        style={{
-          position: "absolute",
-          top: -20,
-          right: -8,
-          width: large ? 156 : 116,
-          height: large ? 156 : 116,
-          borderRadius: 999,
-          backgroundColor: palette.cloud,
-        }}
-      />
-      <Box
-        style={{
-          position: "absolute",
-          bottom: -18,
-          left: -12,
-          width: large ? 128 : 94,
-          height: large ? 128 : 94,
-          borderRadius: 999,
-          backgroundColor: palette.sticker,
-        }}
-      />
-      <Box
-        radius="pill"
-        style={{
-          position: "absolute",
-          top: theme.spacing.lg,
-          left: theme.spacing.lg,
-          backgroundColor: "rgba(255,255,255,0.92)",
-          paddingHorizontal: theme.spacing.md,
-          paddingVertical: theme.spacing.sm,
-          flexDirection: "row",
-          alignItems: "center",
-          gap: theme.spacing.xs,
-        }}
-      >
-        <Ionicons name="images" size={14} color={theme.colors.primary} />
-        <Text variant="label" color="primary">
-          {album.itemCount} fotos
-        </Text>
-      </Box>
-      <Box
-        style={{
-          flex: 1,
-          justifyContent: "flex-end",
-          paddingHorizontal: theme.spacing.xl,
-          paddingVertical: theme.spacing.xl,
-        }}
-        gap="xs"
-      >
-        <Text variant="headline" style={{ color: theme.colors.buttonText }}>
-          {album.title}
-        </Text>
-        <Text style={{ color: "rgba(255,255,255,0.86)" }}>
-          {album.classroom} • {formatMonthYear(album.publishedAt)}
-        </Text>
-      </Box>
-    </Box>
+    <EditorialPoster
+      minHeight={large ? 240 : 220}
+      backgroundColor={palette.background}
+      badgeLabel={`${album.itemCount} fotos`}
+      badgeBackgroundColor="rgba(255,255,255,0.92)"
+      badgeTextColor={theme.colors.primary}
+      title={album.title}
+      subtitle={`${album.classroom} • ${formatMonthYear(album.publishedAt)}`}
+      topRightBlobColor={palette.cloud}
+      bottomLeftBlobColor={palette.sticker}
+    />
   );
 }
 
@@ -219,6 +165,7 @@ export function GalleryScreen() {
     <Screen padded={false}>
       <Box style={{ flex: 1 }}>
         <ScrollView
+          className="flex-1"
           contentContainerStyle={{
             paddingHorizontal: theme.spacing.xl,
             paddingTop: theme.spacing.lg,
@@ -226,20 +173,13 @@ export function GalleryScreen() {
             gap: theme.spacing.xl,
           }}
         >
-          <Box gap="lg">
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "flex-end",
-                gap: theme.spacing.lg,
-              }}
-            >
+          <Box className="gap-4">
+            <View className="flex-row items-end justify-between gap-4">
               <Box gap="sm" style={{ flex: 1 }}>
                 <Box
+                  className="self-start"
                   radius="pill"
                   style={{
-                    alignSelf: "flex-start",
                     paddingHorizontal: theme.spacing.lg,
                     paddingVertical: theme.spacing.sm,
                     backgroundColor: "rgba(111,247,246,0.28)",
@@ -261,9 +201,9 @@ export function GalleryScreen() {
               backgroundColor="surface"
               borderColor="border"
               borderWidth={1}
+              className="self-start"
               style={{
                 padding: 4,
-                alignSelf: "flex-start",
                 ...theme.shadows.card,
               }}
             >
@@ -302,7 +242,7 @@ export function GalleryScreen() {
             />
           ) : (
             <>
-              <View style={{ gap: theme.spacing.xl }}>
+              <View className="gap-6">
                 <AlbumCard
                   album={selectedAlbum}
                   index={0}
@@ -325,12 +265,10 @@ export function GalleryScreen() {
               </View>
 
               <Box
+                className="items-center justify-center gap-3"
                 style={{
-                  alignItems: "center",
-                  justifyContent: "center",
                   paddingVertical: theme.spacing["2xl"],
                 }}
-                gap="md"
               >
                 <Box
                   radius="pill"

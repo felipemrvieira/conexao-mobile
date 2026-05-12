@@ -5,11 +5,14 @@ import {
   Box,
   Button,
   Card,
+  EditorialPoster,
   EmptyState,
   ErrorState,
+  IconDetailRow,
   LoadingState,
   Screen,
   SectionHeader,
+  StatusBadge,
   Text,
 } from "../design-system/components";
 import { useTheme } from "../design-system/theme";
@@ -56,104 +59,6 @@ function getStatusChipColors(
   };
 }
 
-function ActivityPoster({
-  activity,
-}: {
-  activity: PedagogicalActivity;
-}) {
-  const theme = useTheme();
-
-  return (
-    <Box
-      radius="xl"
-      style={{
-        minHeight: 280,
-        overflow: "hidden",
-        backgroundColor: theme.colors.primary,
-      }}
-    >
-      <Box
-        style={{
-          position: "absolute",
-          top: -24,
-          right: -12,
-          width: 160,
-          height: 160,
-          borderRadius: 999,
-          backgroundColor: "rgba(111,247,246,0.24)",
-        }}
-      />
-      <Box
-        style={{
-          position: "absolute",
-          bottom: -28,
-          left: -18,
-          width: 180,
-          height: 180,
-          borderRadius: 999,
-          backgroundColor: "rgba(255,218,214,0.2)",
-        }}
-      />
-      <Box
-        style={{
-          position: "absolute",
-          top: 68,
-          left: 28,
-          width: 88,
-          height: 88,
-          borderRadius: 28,
-          backgroundColor: "rgba(255,255,255,0.16)",
-          alignItems: "center",
-          justifyContent: "center",
-          transform: [{ rotate: "-10deg" }],
-        }}
-      >
-        <Ionicons
-          name="color-palette"
-          size={34}
-          color={theme.colors.buttonText}
-        />
-      </Box>
-      <Box
-        style={{
-          position: "absolute",
-          right: 26,
-          bottom: 42,
-          width: 74,
-          height: 74,
-          borderRadius: 24,
-          backgroundColor: "rgba(255,224,135,0.22)",
-          alignItems: "center",
-          justifyContent: "center",
-          transform: [{ rotate: "12deg" }],
-        }}
-      >
-        <Ionicons
-          name="leaf"
-          size={28}
-          color={theme.colors.buttonText}
-        />
-      </Box>
-      <Box
-        style={{
-          flex: 1,
-          justifyContent: "flex-end",
-          paddingHorizontal: theme.spacing.xl,
-          paddingVertical: theme.spacing.xl,
-        }}
-        gap="sm"
-      >
-        <Text variant="headline" style={{ color: theme.colors.buttonText }}>
-          {activity.title}
-        </Text>
-        <Text style={{ color: "rgba(255,255,255,0.86)" }}>
-          {activity.classroom} • {activity.learningField}
-        </Text>
-      </Box>
-    </Box>
-  );
-}
-
 export function PedagogicalActivitiesScreen() {
   const theme = useTheme();
   const { data: items, loading, error, reload } = useAsyncData({
@@ -176,6 +81,7 @@ export function PedagogicalActivitiesScreen() {
   return (
     <Screen padded={false}>
       <ScrollView
+        className="flex-1"
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
           paddingTop: theme.spacing.lg,
@@ -184,6 +90,7 @@ export function PedagogicalActivitiesScreen() {
         }}
       >
         <Box
+          className="gap-4"
           style={{
             marginHorizontal: -theme.spacing.xl,
             paddingHorizontal: theme.spacing.xl,
@@ -191,7 +98,6 @@ export function PedagogicalActivitiesScreen() {
             paddingBottom: theme.spacing["2xl"],
             backgroundColor: "rgba(237,220,255,0.72)",
           }}
-          gap="lg"
         >
           <Box
             style={{
@@ -216,7 +122,7 @@ export function PedagogicalActivitiesScreen() {
               backgroundColor: "rgba(255,218,214,0.18)",
             }}
           />
-          <Box gap="sm" style={{ maxWidth: 320 }}>
+          <Box className="gap-2" style={{ maxWidth: 320 }}>
             <Text variant="label" color="primary">
               Pedagogia digital
             </Text>
@@ -229,9 +135,9 @@ export function PedagogicalActivitiesScreen() {
           backgroundColor="surface"
           borderColor="border"
           borderWidth={1}
+          className="self-start"
           style={{
             padding: 4,
-            alignSelf: "flex-start",
             ...theme.shadows.card,
           }}
         >
@@ -279,109 +185,57 @@ export function PedagogicalActivitiesScreen() {
         ) : (
           <>
             <Card>
-              <View style={{ gap: theme.spacing.xl }}>
-                <ActivityPoster activity={selectedActivity} />
+              <View className="gap-6">
+                <EditorialPoster
+                  minHeight={280}
+                  backgroundColor={theme.colors.primary}
+                  title={selectedActivity.title}
+                  subtitle={`${selectedActivity.classroom} • ${selectedActivity.learningField}`}
+                  primaryIconName="color-palette"
+                  secondaryIconName="leaf"
+                  topRightBlobColor="rgba(111,247,246,0.24)"
+                  bottomLeftBlobColor="rgba(255,218,214,0.2)"
+                  secondaryIconBackground="rgba(255,224,135,0.22)"
+                />
 
-                <Box gap="lg">
-                  <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.sm }}>
-                    <Box
-                      radius="pill"
-                      style={{
-                        paddingHorizontal: theme.spacing.md,
-                        paddingVertical: theme.spacing.sm,
-                        backgroundColor: selectedStatusColors?.background,
-                        flexDirection: "row",
-                        alignItems: "center",
-                        gap: theme.spacing.xs,
-                      }}
-                    >
-                      {selectedStatusColors ? (
-                        <Ionicons
-                          name={selectedStatusColors.icon}
-                          size={16}
-                          color={selectedStatusColors.color}
-                        />
-                      ) : null}
-                      <Text
-                        variant="label"
-                        style={{ color: selectedStatusColors?.color ?? theme.colors.primary }}
-                      >
-                        {formatStatus(selectedActivity.status)}
-                      </Text>
-                    </Box>
+                <Box className="gap-4">
+                  <View className="flex-row items-center gap-2">
+                    {selectedStatusColors ? (
+                      <StatusBadge
+                        label={formatStatus(selectedActivity.status)}
+                        icon={selectedStatusColors.icon}
+                        backgroundColor={selectedStatusColors.background}
+                        color={selectedStatusColors.color}
+                      />
+                    ) : null}
                   </View>
 
                   <Text variant="display">{selectedActivity.title}</Text>
 
-                  <View style={{ gap: theme.spacing.lg }}>
-                    <View style={{ flexDirection: "row", gap: theme.spacing.lg }}>
-                      <Box style={{ flex: 1, flexDirection: "row", gap: theme.spacing.md }}>
-                        <Box
-                          radius="xl"
-                          style={{
-                            width: 44,
-                            height: 44,
-                            alignItems: "center",
-                            justifyContent: "center",
-                            backgroundColor: "rgba(237,220,255,0.8)",
-                          }}
-                        >
-                          <Ionicons name="flag" size={20} color={theme.colors.primary} />
-                        </Box>
-                        <Box gap="xs" style={{ flex: 1 }}>
-                          <Text variant="label" color="mutedText">
-                            Objetivo
-                          </Text>
-                          <Text>{selectedActivity.objective}</Text>
-                        </Box>
-                      </Box>
-                    </View>
+                  <View className="gap-4">
+                    <IconDetailRow
+                      icon="flag"
+                      label="Objetivo"
+                      value={selectedActivity.objective}
+                      iconBackground="rgba(237,220,255,0.8)"
+                      iconColor={theme.colors.primary}
+                    />
 
-                    <View style={{ flexDirection: "row", gap: theme.spacing.lg }}>
-                      <Box style={{ flex: 1, flexDirection: "row", gap: theme.spacing.md }}>
-                        <Box
-                          radius="xl"
-                          style={{
-                            width: 44,
-                            height: 44,
-                            alignItems: "center",
-                            justifyContent: "center",
-                            backgroundColor: "rgba(111,247,246,0.3)",
-                          }}
-                        >
-                          <Ionicons name="people" size={20} color={theme.colors.secondary} />
-                        </Box>
-                        <Box gap="xs" style={{ flex: 1 }}>
-                          <Text variant="label" color="mutedText">
-                            Turma
-                          </Text>
-                          <Text>{selectedActivity.classroom}</Text>
-                        </Box>
-                      </Box>
-                    </View>
+                    <IconDetailRow
+                      icon="people"
+                      label="Turma"
+                      value={selectedActivity.classroom}
+                      iconBackground="rgba(111,247,246,0.3)"
+                      iconColor={theme.colors.secondary}
+                    />
 
-                    <View style={{ flexDirection: "row", gap: theme.spacing.lg }}>
-                      <Box style={{ flex: 1, flexDirection: "row", gap: theme.spacing.md }}>
-                        <Box
-                          radius="xl"
-                          style={{
-                            width: 44,
-                            height: 44,
-                            alignItems: "center",
-                            justifyContent: "center",
-                            backgroundColor: "rgba(255,224,135,0.38)",
-                          }}
-                        >
-                          <Ionicons name="color-palette" size={20} color="#735c00" />
-                        </Box>
-                        <Box gap="xs" style={{ flex: 1 }}>
-                          <Text variant="label" color="mutedText">
-                            Campo de experiencia
-                          </Text>
-                          <Text>{selectedActivity.learningField}</Text>
-                        </Box>
-                      </Box>
-                    </View>
+                    <IconDetailRow
+                      icon="color-palette"
+                      label="Campo de experiencia"
+                      value={selectedActivity.learningField}
+                      iconBackground="rgba(255,224,135,0.38)"
+                      iconColor="#735c00"
+                    />
 
                     <Button title="Iniciar atividade" />
                   </View>
@@ -395,7 +249,7 @@ export function PedagogicalActivitiesScreen() {
               description="Acompanhe o progresso pedagogico das propostas e selecione um item para atualizar o destaque."
             />
 
-            <Box gap="md">
+            <Box className="gap-3">
               {filteredItems.map((item, index) => {
                 const chip = getStatusChipColors(item.status, theme);
                 const iconName =
@@ -422,15 +276,8 @@ export function PedagogicalActivitiesScreen() {
                           ...theme.shadows.card,
                         }}
                       >
-                        <View
-                          style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            gap: theme.spacing.lg,
-                          }}
-                        >
-                          <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.lg, flex: 1 }}>
+                        <View className="flex-row items-center justify-between gap-4">
+                          <View className="flex-1 flex-row items-center gap-4">
                             <Box
                               radius="xl"
                               style={{
@@ -461,27 +308,13 @@ export function PedagogicalActivitiesScreen() {
                             </Box>
                           </View>
 
-                          <View style={{ alignItems: "flex-end", gap: theme.spacing.md }}>
-                            <Box
-                              radius="pill"
-                              style={{
-                                paddingHorizontal: theme.spacing.md,
-                                paddingVertical: theme.spacing.sm,
-                                backgroundColor: chip.background,
-                                flexDirection: "row",
-                                alignItems: "center",
-                                gap: theme.spacing.xs,
-                              }}
-                            >
-                              <Ionicons
-                                name={chip.icon}
-                                size={16}
-                                color={chip.color}
-                              />
-                              <Text variant="label" style={{ color: chip.color }}>
-                                {formatStatus(item.status)}
-                              </Text>
-                            </Box>
+                          <View className="items-end" style={{ gap: theme.spacing.md }}>
+                            <StatusBadge
+                              label={formatStatus(item.status)}
+                              icon={chip.icon}
+                              backgroundColor={chip.background}
+                              color={chip.color}
+                            />
                             <Ionicons
                               name="ellipsis-vertical"
                               size={18}

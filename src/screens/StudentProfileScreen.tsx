@@ -5,6 +5,7 @@ import {
   Box,
   Button,
   Card,
+  EditorialActionCard,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -49,74 +50,6 @@ function formatBirthDate(value: string) {
   });
 }
 
-function ActionStrip({
-  title,
-  description,
-  tone = "primary",
-  icon,
-}: {
-  title: string;
-  description: string;
-  tone?: "primary" | "secondary";
-  icon: keyof typeof Ionicons.glyphMap;
-}) {
-  const theme = useTheme();
-  const backgroundColor =
-    tone === "secondary" ? theme.colors.secondary : theme.colors.primary;
-
-  return (
-    <Pressable>
-      {({ pressed }) => (
-        <Box
-          radius="xl"
-          style={{
-            flex: 1,
-            backgroundColor,
-            paddingHorizontal: theme.spacing.xl,
-            paddingVertical: theme.spacing.xl,
-            opacity: pressed ? 0.82 : 1,
-            ...theme.shadows.card,
-          }}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: theme.spacing.md,
-            }}
-          >
-            <Box gap="xs" style={{ flex: 1 }}>
-              <Text variant="headline" style={{ color: theme.colors.buttonText }}>
-                {title}
-              </Text>
-              <Text style={{ color: "rgba(255,255,255,0.82)" }}>
-                {description}
-              </Text>
-            </Box>
-            <Box
-              radius="pill"
-              style={{
-                width: 48,
-                height: 48,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "rgba(255,255,255,0.18)",
-              }}
-            >
-              <Ionicons
-                name={icon}
-                size={24}
-                color={theme.colors.buttonText}
-              />
-            </Box>
-          </View>
-        </Box>
-      )}
-    </Pressable>
-  );
-}
-
 export function StudentProfileScreen() {
   const theme = useTheme();
   const { data: items, loading, error, reload } = useAsyncData({
@@ -139,6 +72,7 @@ export function StudentProfileScreen() {
   return (
     <Screen padded={false}>
       <ScrollView
+        className="flex-1"
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.xl,
           paddingVertical: theme.spacing.lg,
@@ -146,6 +80,7 @@ export function StudentProfileScreen() {
         }}
       >
         <Card
+          className="gap-4"
           style={{
             backgroundColor: theme.colors.primary,
             borderColor: theme.colors.primary,
@@ -177,7 +112,7 @@ export function StudentProfileScreen() {
               onPress={() => setClassroomFilter("Infantil 5")}
             />
           </ScrollView>
-          <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+          <View className="flex-row gap-2">
             <Box
               style={{ flex: 1 }}
               padding="md"
@@ -222,7 +157,7 @@ export function StudentProfileScreen() {
           />
         ) : (
           <>
-            <View style={{ alignItems: "center", gap: theme.spacing.lg }}>
+            <View className="items-center gap-4">
               <Box
                 radius="pill"
                 style={{
@@ -284,11 +219,11 @@ export function StudentProfileScreen() {
                 </Pressable>
               </Box>
 
-              <Box gap="sm" style={{ alignItems: "center" }}>
+              <Box className="items-center gap-2">
                 <Text variant="display" align="center">
                   {selectedStudent.name}
                 </Text>
-                <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
+                <View className="flex-row gap-2">
                   <Box
                     backgroundColor="background"
                     radius="pill"
@@ -355,7 +290,7 @@ export function StudentProfileScreen() {
                 </Box>
               </Card>
 
-              <View style={{ gap: theme.spacing.lg }}>
+              <View className="gap-4">
                 <Card>
                   <SectionHeader
                     eyebrow="Familia"
@@ -470,15 +405,15 @@ export function StudentProfileScreen() {
                 </Card>
               </View>
 
-              <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
-                <ActionStrip
+              <View className="flex-row gap-3">
+                <EditorialActionCard
                   title="Documentacao"
                   description={selectedStudent.documentsSummary}
                   icon="document-text"
                 />
               </View>
-              <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
-                <ActionStrip
+              <View className="flex-row gap-3">
+                <EditorialActionCard
                   title="Historico academico"
                   description={selectedStudent.academicSummary}
                   tone="secondary"
@@ -499,7 +434,7 @@ export function StudentProfileScreen() {
                 onPress={() => setSelectedStudentId(item.id)}
                 active={selectedStudent.id === item.id}
               >
-                <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+                <View className="flex-row items-center gap-3">
                   <Box
                     radius="pill"
                     style={{
