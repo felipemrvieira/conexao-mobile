@@ -28,8 +28,18 @@ export function createTheme(
     shadows,
     typography: {
       families: {
-        display: "System",
-        body: "System",
+        display: {
+          regular: "Quicksand_400Regular",
+          semibold: "Quicksand_600SemiBold",
+          bold: "Quicksand_700Bold",
+        },
+        body: {
+          regular: "PlusJakartaSans_400Regular",
+          medium: "PlusJakartaSans_500Medium",
+          semibold: "PlusJakartaSans_600SemiBold",
+          bold: "PlusJakartaSans_700Bold",
+          italic: "PlusJakartaSans_400Regular_Italic",
+        },
       },
       scale: typographyScale,
     },

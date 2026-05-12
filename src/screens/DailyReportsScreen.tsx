@@ -213,8 +213,7 @@ export function DailyReportsScreen() {
                       style={{
                         fontSize: theme.typography.scale.headline.fontSize,
                         lineHeight: theme.typography.scale.headline.lineHeight,
-                        fontFamily: theme.typography.families.display,
-                        fontWeight: theme.typography.scale.headline.fontWeight,
+                        fontFamily: theme.typography.families.display.bold,
                         color: theme.colors.primary,
                       }}
                     >

@@ -12,6 +12,7 @@ export function Screen({ children, padded = true, className }: ScreenProps) {
 
   return (
     <SafeAreaView
+      edges={["left", "right", "bottom"]}
       className={className}
       style={{
         flex: 1,

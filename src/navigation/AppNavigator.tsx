@@ -155,8 +155,7 @@ function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                     color: isFocused ? "#d8bcff" : "#7b7581",
                     fontSize: 11,
                     lineHeight: 16,
-                    fontWeight: "700",
-                    fontFamily: theme.typography.families.body,
+                    fontFamily: theme.typography.families.body.bold,
                   }}
                 >
                   {meta.label}
@@ -246,13 +245,15 @@ function getSharedStackScreenOptions(theme: ReturnType<typeof useTheme>) {
       const meta = getHeaderMeta(route.name);
 
       return (
-        <AppTopBar
-          variant={meta.variant}
-          title={meta.title}
-          subtitle={meta.subtitle}
-          canGoBack={Boolean(back)}
-          onBackPress={navigation.goBack}
-        />
+        <>
+          <AppTopBar
+            variant={meta.variant}
+            title={meta.title}
+            subtitle={meta.subtitle}
+            canGoBack={Boolean(back)}
+            onBackPress={navigation.goBack}
+          />
+        </>
       );
     },
     contentStyle: { backgroundColor: theme.colors.background },

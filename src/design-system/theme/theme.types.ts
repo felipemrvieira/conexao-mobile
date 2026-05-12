@@ -25,8 +25,18 @@ export type AppTheme = {
   shadows: typeof shadows;
   typography: {
     families: {
-      display: string;
-      body: string;
+      display: {
+        regular: string;
+        semibold: string;
+        bold: string;
+      };
+      body: {
+        regular: string;
+        medium: string;
+        semibold: string;
+        bold: string;
+        italic: string;
+      };
     };
     scale: typeof typographyScale;
   };

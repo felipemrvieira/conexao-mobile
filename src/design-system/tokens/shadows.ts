@@ -14,4 +14,17 @@ export const shadows = {
       },
       default: {},
     }) ?? {},
+  topBar:
+    Platform.select({
+      ios: {
+        shadowColor: "#63448F",
+        shadowOpacity: 0.16,
+        shadowRadius: 28,
+        shadowOffset: { width: 0, height: 16 },
+      },
+      android: {
+        elevation: 18,
+      },
+      default: {},
+    }) ?? {},
 } as const;

@@ -23,6 +23,16 @@ export function AppTopBar({
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const isHome = variant === "home";
+  const topBarTitleStyle = {
+    color: theme.colors.primary,
+    fontSize: 24,
+    lineHeight: 32,
+  };
+  const topBarSubtitleStyle = {
+    fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: 0.14,
+  };
 
   return (
     <View
@@ -30,14 +40,15 @@ export function AppTopBar({
         backgroundColor: theme.colors.surface,
         paddingTop: insets.top + theme.spacing.sm,
         paddingHorizontal: theme.spacing.xl,
-        paddingBottom: theme.spacing.md,
+        paddingBottom: theme.spacing.lg,
         borderBottomWidth: 1,
-        borderBottomColor: "rgba(99, 68, 143, 0.08)",
+        borderBottomColor: "rgba(99, 68, 143, 0.04)",
+        ...theme.shadows.topBar,
       }}
     >
       <View
         style={{
-          minHeight: isHome ? 40 : 52,
+          minHeight: 80,
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
@@ -56,9 +67,9 @@ export function AppTopBar({
             >
               <Box
                 style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 18,
+                  width: 70,
+                  height: 70,
+                  borderRadius: 21,
                   overflow: "hidden",
                   backgroundColor: "#ffffff",
                   alignItems: "center",
@@ -70,19 +81,15 @@ export function AppTopBar({
                 <Image
                   source={theme.tenant.icon}
                   resizeMode="cover"
-                  style={{ width: 36, height: 36 }}
+                  style={{ width: 42, height: 42 }}
                   accessibilityLabel={`${theme.tenant.schoolName} icone`}
                 />
               </Box>
               <Text
                 variant="headline"
+                weight="600"
                 numberOfLines={1}
-                style={{
-                  flex: 1,
-                  fontSize: 18,
-                  lineHeight: 26,
-                  color: theme.colors.primary,
-                }}
+                style={[{ flex: 1 }, topBarTitleStyle]}
               >
                 {theme.tenant.schoolName}
               </Text>
@@ -98,7 +105,7 @@ export function AppTopBar({
             >
               <Ionicons
                 name="notifications-outline"
-                size={22}
+                size={24}
                 color={theme.colors.primary}
               />
             </Pressable>
@@ -115,8 +122,8 @@ export function AppTopBar({
                   <Box
                     radius="pill"
                     style={{
-                      width: 40,
-                      height: 40,
+                      width: 44,
+                      height: 44,
                       alignItems: "center",
                       justifyContent: "center",
                       backgroundColor: "#ffffff",
@@ -127,7 +134,7 @@ export function AppTopBar({
                   >
                     <Ionicons
                       name="chevron-back"
-                      size={20}
+                      size={22}
                       color={theme.colors.primary}
                     />
                   </Box>
@@ -136,7 +143,7 @@ export function AppTopBar({
             ) : (
               <View
                 style={{
-                  width: 40,
+                  width: 44,
                 }}
               />
             )}
@@ -145,18 +152,24 @@ export function AppTopBar({
               {title ? (
                 <Text
                   variant="headline"
+                  weight="600"
                   numberOfLines={1}
-                  style={{ color: theme.colors.primary }}
+                  style={topBarTitleStyle}
                 >
                   {title}
                 </Text>
               ) : null}
-              <Text variant="label" color="mutedText" numberOfLines={1}>
+              <Text
+                variant="label"
+                color="mutedText"
+                numberOfLines={1}
+                style={topBarSubtitleStyle}
+              >
                 {subtitle ?? theme.tenant.schoolName}
               </Text>
             </View>
 
-            <View style={{ width: 40 }} />
+            <View style={{ width: 44 }} />
           </>
         )}
       </View>
