@@ -21,6 +21,6 @@ export const mockPedagogicalActivities: PedagogicalActivity[] = [
     learningField: "Escuta, fala, pensamento e imaginacao",
     materials: "Folhas, sementes, tecidos e miniaturas",
     status: "in-progress",
-    evidenceType: "Portifolio da turma e falas das criancas",
+    evidenceType: "Portfólio da turma e falas das crianças",
   },
 ];

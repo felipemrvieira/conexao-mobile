@@ -150,9 +150,9 @@ export function GalleryScreen() {
   const { data: items, loading, error, reload } = useAsyncData({
     loader: getGalleryAlbums,
     initialData: [],
-    errorMessage: "Nao foi possivel carregar a galeria no momento.",
+    errorMessage: "Não foi possível carregar a galeria no momento.",
   });
-  const [visibilityFilter, setVisibilityFilter] = useState<"all" | "Familias da turma" | "Comunidade escolar">("all");
+  const [visibilityFilter, setVisibilityFilter] = useState<"all" | "Famílias da turma" | "Comunidade escolar">("all");
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null);
   const filteredItems =
     visibilityFilter === "all"
@@ -189,9 +189,9 @@ export function GalleryScreen() {
                     {selectedAlbum ? selectedAlbum.classroom : "Galeria"}
                   </Text>
                 </Box>
-                <Text variant="display">Nossas memorias</Text>
+                <Text variant="display">Nossas memórias</Text>
                 <Text color="mutedText">
-                  Capture cada sorriso e descoberta. Um registro afetuoso da jornada educativa das criancas.
+                  Capture cada sorriso e descoberta. Um registro afetuoso da jornada educativa das crianças.
                 </Text>
               </Box>
             </View>
@@ -210,8 +210,8 @@ export function GalleryScreen() {
               <View style={{ flexDirection: "row", gap: theme.spacing.xs }}>
                 <Button
                   title="Fotos da minha turma"
-                  variant={visibilityFilter === "Familias da turma" ? "primary" : "ghost"}
-                  onPress={() => setVisibilityFilter("Familias da turma")}
+                  variant={visibilityFilter === "Famílias da turma" ? "primary" : "ghost"}
+                  onPress={() => setVisibilityFilter("Famílias da turma")}
                 />
                 <Button
                   title="Escola"
@@ -237,7 +237,7 @@ export function GalleryScreen() {
             />
           ) : filteredItems.length === 0 ? (
             <EmptyState
-              title="Nenhum album neste filtro"
+              title="Nenhum álbum neste filtro"
               description="Ajuste a visibilidade para explorar outros registros publicados."
             />
           ) : (

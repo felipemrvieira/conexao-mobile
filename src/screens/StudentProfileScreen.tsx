@@ -55,7 +55,7 @@ export function StudentProfileScreen() {
   const { data: items, loading, error, reload } = useAsyncData({
     loader: getStudents,
     initialData: [],
-    errorMessage: "Nao foi possivel carregar os perfis no momento.",
+    errorMessage: "Não foi possível carregar os perfis no momento.",
   });
   const [classroomFilter, setClassroomFilter] = useState<"all" | "Infantil 4" | "Infantil 5">("all");
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
@@ -88,8 +88,8 @@ export function StudentProfileScreen() {
         >
           <SectionHeader
             eyebrow="Acompanhamento individual"
-            title="Perfil da crianca"
-            description="Informacoes essenciais da crianca, da familia e dos acessos institucionais."
+            title="Perfil da criança"
+            description="Informações essenciais da criança, da família e dos acessos institucionais."
           />
           <ScrollView
             horizontal
@@ -153,7 +153,7 @@ export function StudentProfileScreen() {
         ) : filteredItems.length === 0 ? (
           <EmptyState
             title="Nenhum perfil neste filtro"
-            description="Ajuste a turma para visualizar outros perfis de criancas."
+            description="Ajuste a turma para visualizar outros perfis de crianças."
           />
         ) : (
           <>
@@ -285,7 +285,7 @@ export function StudentProfileScreen() {
                 >
                   <Text variant="headline">{selectedStudent.allergies}</Text>
                   <Text color="mutedText">
-                    Informacao sensivel apresentada com destaque para apoiar a rotina da equipe e a seguranca da crianca.
+                    Informação sensível apresentada com destaque para apoiar a rotina da equipe e a segurança da criança.
                   </Text>
                 </Box>
               </Card>
@@ -293,9 +293,9 @@ export function StudentProfileScreen() {
               <View className="gap-4">
                 <Card>
                   <SectionHeader
-                    eyebrow="Familia"
+                    eyebrow="Família"
                     title="Responsaveis"
-                    description="Contatos principais da crianca para acompanhamento e rotina escolar."
+                    description="Contatos principais da criança para acompanhamento e rotina escolar."
                   />
                   <Box gap="sm">
                     {selectedStudent.guardians.map((guardian, index) => (
@@ -356,7 +356,7 @@ export function StudentProfileScreen() {
                     <SectionHeader
                       eyebrow="Acesso"
                       title="Autorizacao de saida"
-                      description="Pessoas e servicos autorizados a retirar a crianca."
+                      description="Pessoas e serviços autorizados a retirar a criança."
                     />
                     <Text variant="label" color="secondary">
                       Gerenciar
@@ -414,7 +414,7 @@ export function StudentProfileScreen() {
               </View>
               <View className="flex-row gap-3">
                 <EditorialActionCard
-                  title="Historico academico"
+                  title="Histórico acadêmico"
                   description={selectedStudent.academicSummary}
                   tone="secondary"
                   icon="book"

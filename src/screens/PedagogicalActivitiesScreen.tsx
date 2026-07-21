@@ -64,7 +64,7 @@ export function PedagogicalActivitiesScreen() {
   const { data: items, loading, error, reload } = useAsyncData({
     loader: getPedagogicalActivities,
     initialData: [],
-    errorMessage: "Nao foi possivel carregar as atividades pedagogicas.",
+    errorMessage: "Não foi possível carregar as atividades pedagógicas.",
   });
   const [statusFilter, setStatusFilter] = useState<"all" | "planned" | "in-progress" | "completed">("all");
   const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
@@ -126,7 +126,7 @@ export function PedagogicalActivitiesScreen() {
             <Text variant="label" color="primary">
               Pedagogia digital
             </Text>
-            <Text variant="display">Atividades pedagogicas</Text>
+            <Text variant="display">Atividades pedagógicas</Text>
           </Box>
         </Box>
 
@@ -170,7 +170,7 @@ export function PedagogicalActivitiesScreen() {
         </Box>
 
         {loading ? (
-          <LoadingState message="Carregando atividades pedagogicas..." />
+          <LoadingState message="Carregando atividades pedagógicas..." />
         ) : error ? (
           <ErrorState
             title="Falha ao carregar"
@@ -245,8 +245,8 @@ export function PedagogicalActivitiesScreen() {
 
             <SectionHeader
               eyebrow="Registro"
-              title="Historico de atividades"
-              description="Acompanhe o progresso pedagogico das propostas e selecione um item para atualizar o destaque."
+              title="Histórico de atividades"
+              description="Acompanhe o progresso pedagógico das propostas e selecione um item para atualizar o destaque."
             />
 
             <Box className="gap-3">

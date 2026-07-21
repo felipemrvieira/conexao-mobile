@@ -70,7 +70,7 @@ export function AnnouncementsScreen() {
   const { data: items, loading, error, reload } = useAsyncData({
     loader: getAnnouncements,
     initialData: [],
-    errorMessage: "Nao foi possivel carregar os comunicados no momento.",
+    errorMessage: "Não foi possível carregar os comunicados no momento.",
   });
   const [categoryFilter, setCategoryFilter] = useState<
     "all" | "Institucional" | "Pedagogico" | "Evento"
@@ -105,7 +105,7 @@ export function AnnouncementsScreen() {
         <View className="gap-2">
           <Text variant="headline">Avisos e comunicados</Text>
           <Text color="mutedText">
-            Acompanhe as ultimas atualizacoes da escola e os recados da rotina.
+            Acompanhe as últimas atualizações da escola e os recados da rotina.
           </Text>
         </View>
 

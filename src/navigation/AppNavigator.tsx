@@ -37,7 +37,7 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
 function tabMetaForRoute(routeName: keyof RootTabParamList) {
   if (routeName === "Inicio") {
     return {
-      label: "Inicio",
+      label: "Início",
       icon: "home",
       iconOutline: "home-outline",
     } as const;
@@ -195,16 +195,16 @@ function getHeaderMeta(routeName: string) {
   if (routeName === "DailyReports") {
     return {
       variant: "detail" as const,
-      title: "Rotina diaria",
-      subtitle: "Registros do dia da crianca",
+      title: "Rotina diária",
+      subtitle: "Registros do dia da criança",
     };
   }
 
   if (routeName === "PedagogicalActivities") {
     return {
       variant: "detail" as const,
-      title: "Atividades pedagogicas",
-      subtitle: "Planejamento e evidencias",
+      title: "Atividades pedagógicas",
+      subtitle: "Planejamento e evidências",
     };
   }
 
@@ -219,7 +219,7 @@ function getHeaderMeta(routeName: string) {
   if (routeName === "StudentProfile") {
     return {
       variant: "detail" as const,
-      title: "Perfil da crianca",
+      title: "Perfil da criança",
       subtitle: "Cadastro e acompanhamento",
     };
   }
@@ -227,7 +227,7 @@ function getHeaderMeta(routeName: string) {
   return {
     variant: "detail" as const,
     title: "Central da escola",
-    subtitle: "Informacoes institucionais",
+    subtitle: "Informações institucionais",
   };
 }
 
@@ -279,12 +279,12 @@ function HomeStackNavigator() {
       <HomeStack.Screen
         name="DailyReports"
         component={DailyReportsScreen}
-        options={{ title: "Rotina diaria" }}
+        options={{ title: "Rotina diária" }}
       />
       <HomeStack.Screen
         name="PedagogicalActivities"
         component={PedagogicalActivitiesScreen}
-        options={{ title: "Atividades pedagogicas" }}
+        options={{ title: "Atividades pedagógicas" }}
       />
     </HomeStack.Navigator>
   );
@@ -379,6 +379,7 @@ export function AppNavigator() {
           name="Inicio"
           component={HomeStackNavigator}
           options={{ title: "Inicio" }}
+          
         />
         <Tab.Screen
           name="Avisos"
@@ -393,8 +394,8 @@ export function AppNavigator() {
         <Tab.Screen
           name="Rotina"
           component={DailyReportsStackNavigator}
-          options={{ title: "Rotina" }}
-        />
+        options={{ title: "Rotina" }}
+      />
         <Tab.Screen
           name="Escola"
           component={SchoolStackNavigator}

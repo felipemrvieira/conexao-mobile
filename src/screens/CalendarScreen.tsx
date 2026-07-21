@@ -87,7 +87,7 @@ export function CalendarScreen() {
   const { data: items, loading, error, reload } = useAsyncData({
     loader: getCalendarEvents,
     initialData: [],
-    errorMessage: "Nao foi possivel carregar a agenda no momento.",
+    errorMessage: "Não foi possível carregar a agenda no momento.",
   });
   const [statusFilter, setStatusFilter] = useState<"all" | "confirmed" | "scheduled">("all");
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
@@ -124,7 +124,7 @@ export function CalendarScreen() {
           <SectionHeader
             eyebrow="Planejamento escolar"
             title={loading || !selectedEvent ? "Agenda" : formatMonthLabel(selectedEvent.date)}
-            description="Eventos, vivencias e encontros organizados em uma leitura mais calorosa para as familias."
+            description="Eventos, vivências e encontros organizados em uma leitura mais calorosa para as famílias."
           />
 
           <View className="flex-row items-center justify-between gap-3">
@@ -296,7 +296,7 @@ export function CalendarScreen() {
               <View className="gap-3" style={{ padding: theme.spacing.xl }}>
                 <Text variant="headline">{selectedEvent.title}</Text>
                 <Text color="mutedText">
-                  Encontro em destaque para acompanhamento rapido das familias e organizacao do dia escolar.
+                  Encontro em destaque para acompanhamento rápido das famílias e organização do dia escolar.
                 </Text>
 
                 <View className="gap-2">

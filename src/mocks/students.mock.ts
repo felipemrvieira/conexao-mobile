@@ -41,7 +41,7 @@ export const mockStudents: StudentProfile[] = [
         type: "transport",
       },
     ],
-    documentsSummary: "Carteira de vacinacao, certidao e ficha de saude em dia.",
+    documentsSummary: "Carteira de vacinação, certidão e ficha de saúde em dia.",
     academicSummary: "Relatorios descritivos e registros de desenvolvimento atualizados bimestralmente.",
   },
   {
@@ -80,6 +80,6 @@ export const mockStudents: StudentProfile[] = [
       },
     ],
     documentsSummary: "Documentacao principal validada e anexos medicos atualizados.",
-    academicSummary: "Historico pedagogico organizado com devolutivas compartilhadas com a familia.",
+    academicSummary: "Histórico pedagógico organizado com devolutivas compartilhadas com a família.",
   },
 ];

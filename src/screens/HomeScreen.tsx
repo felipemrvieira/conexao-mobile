@@ -2,6 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Pressable, ScrollView, View } from "react-native";
+import { useState } from "react";
 import { currentTenant } from "../config/tenant/currentTenant";
 import { env } from "../config/env";
 import {
@@ -34,6 +35,7 @@ type ShortcutDefinition = {
   label: string;
   icon: keyof typeof Ionicons.glyphMap;
   accent: string;
+  iconColor?: string;
   route?: keyof HomeStackParamList;
   tabRoute?: "Avisos" | "Agenda" | "Rotina" | "Escola";
 };
@@ -52,11 +54,11 @@ function formatTimeAgo(value: string) {
   const diffHours = Math.max(1, Math.round((now - published) / (1000 * 60 * 60)));
 
   if (diffHours < 24) {
-    return `Postado ha ${diffHours}h`;
+    return `Postado há ${diffHours}h`;
   }
 
   const diffDays = Math.round(diffHours / 24);
-  return `Postado ha ${diffDays} dia${diffDays > 1 ? "s" : ""}`;
+  return `Postado há ${diffDays} dia${diffDays > 1 ? "s" : ""}`;
 }
 
 function formatEventDate(value: string) {
@@ -72,17 +74,18 @@ function getFamilyGreetingName(reports: DailyReport[]) {
   const studentName = reports[0]?.studentName;
 
   if (!studentName) {
-    return "Familias";
+    return "Famílias";
   }
 
   const parts = studentName.split(" ").filter(Boolean);
   const familyName = parts.length > 1 ? parts[parts.length - 1] : studentName;
 
-  return `Familia ${familyName}`;
+  return `Família ${familyName}`;
 }
 
 export function HomeScreen() {
   const theme = useTheme();
+  const [shortcutsContainerWidth, setShortcutsContainerWidth] = useState(0);
   const navigation =
     useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
   const rootNavigation = navigation.getParent();
@@ -106,7 +109,7 @@ export function HomeScreen() {
       events: [],
       reports: [],
     },
-    errorMessage: "Nao foi possivel carregar os dados iniciais da Home.",
+    errorMessage: "Não foi possível carregar os dados iniciais da Home.",
   });
 
   const enabledModules = Object.entries(currentTenant.featureFlags)
@@ -119,6 +122,7 @@ export function HomeScreen() {
       label: "Mensagens",
       icon: "chatbubble-outline" as const,
       accent: "#d7baff",
+      iconColor: theme.colors.primary,
       route: "Announcements",
     },
     {
@@ -126,6 +130,7 @@ export function HomeScreen() {
       label: "Notas",
       icon: "star-outline" as const,
       accent: "#6ff7f6",
+      iconColor: theme.colors.secondary,
       route: "PedagogicalActivities",
     },
     {
@@ -133,13 +138,15 @@ export function HomeScreen() {
       label: "Fotos",
       icon: "images-outline" as const,
       accent: "#ffe087",
+      iconColor: "#735c00",
       tabRoute: "Escola",
     },
     {
       key: "dailyReports",
-      label: "Cardapio",
+      label: "Cardápio",
       icon: "restaurant-outline" as const,
       accent: "#ffdad6",
+      iconColor: "#93000a",
       route: "DailyReports",
     },
   ] satisfies ShortcutDefinition[];
@@ -148,6 +155,21 @@ export function HomeScreen() {
   const latestAnnouncement = data.announcements[0];
   const latestReport = data.reports[0];
   const familyGreetingName = getFamilyGreetingName(data.reports);
+  const visibleShortcuts = shortcuts.filter((item) => enabledModules.includes(item.key));
+  const shortcutsGap = theme.spacing.md;
+  const shortcutTileWidth =
+    shortcutsContainerWidth > 0
+      ? (shortcutsContainerWidth - shortcutsGap) / 2
+      : undefined;
+  const shortcutRows = visibleShortcuts.reduce<ShortcutDefinition[][]>((rows, shortcut, index) => {
+    if (index % 2 === 0) {
+      rows.push([shortcut]);
+      return rows;
+    }
+
+    rows[rows.length - 1].push(shortcut);
+    return rows;
+  }, []);
 
   return (
     <Screen padded={false}>
@@ -162,33 +184,53 @@ export function HomeScreen() {
       >
         <HomeEditorialHeader
           eyebrow={`${getGreeting()} • ${env.appEnv}`}
-          title={`Ola, ${familyGreetingName}!`}
+          title={`Olá, ${familyGreetingName}!`}
           description={currentTenant.slogan}
         />
 
-        <View className="flex-row flex-wrap gap-4">
-          {shortcuts
-            .filter((item) => enabledModules.includes(item.key))
-            .map((shortcut) => {
-            return (
-              <ShortcutTile
-                key={shortcut.key}
-                label={shortcut.label}
-                icon={shortcut.icon}
-                accent={shortcut.accent}
-                onPress={() => {
-                  if (shortcut.route) {
-                    navigation.navigate(shortcut.route);
-                    return;
-                  }
+        <View
+          onLayout={(event) => {
+            setShortcutsContainerWidth(event.nativeEvent.layout.width);
+          }}
+          style={{
+            width: "100%",
+            rowGap: theme.spacing.md,
+            marginBottom: theme.spacing.lg,
+          }}
+        >
+          {shortcutRows.map((row, rowIndex) => (
+            <View
+              key={`shortcut-row-${rowIndex}`}
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                marginBottom:
+                  rowIndex === shortcutRows.length - 1 ? 0 : theme.spacing.md,
+              }}
+            >
+              {row.map((shortcut) => (
+                <ShortcutTile
+                  key={shortcut.key}
+                  label={shortcut.label}
+                  icon={shortcut.icon}
+                  accent={shortcut.accent}
+                  iconColor={shortcut.iconColor}
+                  width={shortcutTileWidth}
+                  onPress={() => {
+                    if (shortcut.route) {
+                      navigation.navigate(shortcut.route);
+                      return;
+                    }
 
-                  if (shortcut.tabRoute) {
-                    rootNavigation?.navigate(shortcut.tabRoute);
-                  }
-                }}
-              />
-            );
-            })}
+                    if (shortcut.tabRoute) {
+                      rootNavigation?.navigate(shortcut.tabRoute);
+                    }
+                  }}
+                />
+              ))}
+              {row.length === 1 ? <View style={{ width: shortcutTileWidth }} /> : null}
+            </View>
+          ))}
         </View>
 
         {loading ? (
@@ -328,7 +370,7 @@ export function HomeScreen() {
                     <Text variant="headline">Resumo da rotina</Text>
                   </View>
                   <Text color="mutedText">
-                    Acompanhe como foi o dia da crianca na escola.
+                    Acompanhe como foi o dia da criança na escola.
                   </Text>
                 </View>
 

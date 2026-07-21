@@ -21,7 +21,7 @@ export function HomeEditorialHeader({
       className="relative overflow-hidden"
       style={{
         paddingTop: theme.spacing.lg,
-        paddingBottom: theme.spacing.xl,
+        paddingBottom: theme.spacing["2xl"],
       }}
     >
       <View
@@ -38,17 +38,18 @@ export function HomeEditorialHeader({
         <Ionicons name="star" size={72} color={theme.colors.primary} />
       </View>
 
-      <View className="gap-1">
-        <Text variant="label" color="primary">
+      <View>
+        <Text variant="label" color="primary" style={{ marginBottom: 4 }}>
           {eyebrow}
         </Text>
         <Text
           variant="display"
           style={{
-            maxWidth: 260,
+            maxWidth: 272,
             color: theme.colors.primary,
-            fontSize: 34,
-            lineHeight: 42,
+            fontSize: 48,
+            lineHeight: 56,
+            marginBottom: 8,
           }}
         >
           {title}
@@ -56,7 +57,7 @@ export function HomeEditorialHeader({
         <Text
           color="mutedText"
           style={{
-            maxWidth: 300,
+            maxWidth: 320,
             fontSize: 18,
             lineHeight: 28,
           }}

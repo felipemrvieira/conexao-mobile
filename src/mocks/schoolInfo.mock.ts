@@ -7,7 +7,7 @@ export const mockSchoolInfo: SchoolInfo = {
   contactEmail: "contato@escola.exemplo",
   officeHours: "Seg a Sex, das 7h as 18h",
   notes:
-    "Informacoes mockadas para validar a estrutura da central da escola antes da API real.",
+    "Informações mockadas para validar a estrutura da central da escola antes da API real.",
   coordinatorName: "Ana Luiza Barros",
   whatsApp: "(81) 98888-1122",
   instagram: "@escolaconexao.demo",

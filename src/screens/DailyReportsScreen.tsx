@@ -48,7 +48,7 @@ function getMealHighlight(value: string) {
     return "Parcial";
   }
 
-  return "Boa aceitacao";
+  return "Boa aceitação";
 }
 
 export function DailyReportsScreen() {
@@ -56,7 +56,7 @@ export function DailyReportsScreen() {
   const { data: items, loading, error, reload } = useAsyncData({
     loader: getDailyReports,
     initialData: [],
-    errorMessage: "Nao foi possivel carregar a rotina diaria no momento.",
+    errorMessage: "Não foi possível carregar a rotina diária no momento.",
   });
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"all" | "recent">("all");
@@ -78,9 +78,9 @@ export function DailyReportsScreen() {
       >
         <Box className="gap-3">
           <SectionHeader
-            eyebrow="Acompanhamento diario"
+            eyebrow="Acompanhamento diário"
             title="Rotina de hoje"
-            description="Uma leitura mais humana do dia da crianca, com destaque pedagogico, bem-estar e linha do tempo."
+            description="Uma leitura mais humana do dia da criança, com destaque pedagógico, bem-estar e linha do tempo."
           />
 
           <ScrollView
@@ -94,7 +94,7 @@ export function DailyReportsScreen() {
               onPress={() => setViewMode("all")}
             />
             <Button
-              title="Ultimo registro"
+              title="Último registro"
               variant={viewMode === "recent" ? "primary" : "ghost"}
               onPress={() => setViewMode("recent")}
             />
@@ -102,7 +102,7 @@ export function DailyReportsScreen() {
         </Box>
 
         {loading ? (
-          <LoadingState message="Carregando rotina diaria..." />
+          <LoadingState message="Carregando rotina diária..." />
         ) : error ? (
           <ErrorState
             title="Falha ao carregar"
@@ -111,8 +111,8 @@ export function DailyReportsScreen() {
           />
         ) : visibleItems.length === 0 ? (
           <EmptyState
-            title="Nenhum registro disponivel"
-            description="Mude a visualizacao para acessar outros registros da rotina diaria."
+            title="Nenhum registro disponível"
+            description="Mude a visualização para acessar outros registros da rotina diária."
           />
         ) : (
           <>
@@ -243,7 +243,7 @@ export function DailyReportsScreen() {
                           color={theme.colors.secondary}
                         />
                         <Text variant="label" color="secondary">
-                          Nota pedagogica
+                          Nota pedagógica
                         </Text>
                       </View>
                       <Text color="mutedText">{selectedReport.pedagogicalNote}</Text>
@@ -255,7 +255,7 @@ export function DailyReportsScreen() {
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.md }}>
                 <MetricTile
                   icon="restaurant"
-                  label="Alimentacao"
+                  label="Alimentação"
                   value={getMealHighlight(selectedReport.meals)}
                   accent="#ffdad6"
                 />
@@ -288,9 +288,9 @@ export function DailyReportsScreen() {
               }}
             >
               <SectionHeader
-                eyebrow="Historico"
+                eyebrow="Histórico"
                 title="Linha do tempo"
-                description="Eventos mais importantes do dia em uma leitura simples para as familias."
+                description="Eventos mais importantes do dia em uma leitura simples para as famílias."
               />
 
               <View className="gap-4">

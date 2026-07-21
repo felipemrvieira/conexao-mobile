@@ -131,7 +131,7 @@ export function SchoolInfoScreen() {
   const { data: info, loading, error, reload } = useAsyncData({
     loader: getSchoolInfo,
     initialData: null,
-    errorMessage: "Nao foi possivel carregar as informacoes da escola.",
+    errorMessage: "Não foi possível carregar as informações da escola.",
   });
 
   return (
@@ -145,7 +145,7 @@ export function SchoolInfoScreen() {
         }}
       >
         {loading ? (
-          <LoadingState message="Carregando informacoes da escola..." />
+          <LoadingState message="Carregando informações da escola..." />
         ) : error ? (
           <ErrorState
             title="Falha ao carregar"
@@ -169,7 +169,7 @@ export function SchoolInfoScreen() {
                     </Text>
                     <Text variant="display">{info.coordinatorName}</Text>
                     <Text color="mutedText">
-                      Coordenacao dedicada ao desenvolvimento integral, a escuta das familias e a consistencia da proposta pedagógica.
+                      Coordenação dedicada ao desenvolvimento integral, à escuta das famílias e à consistência da proposta pedagógica.
                     </Text>
                   </Box>
                   <Box
@@ -195,7 +195,7 @@ export function SchoolInfoScreen() {
                 <SectionHeader
                   eyebrow="Atendimento"
                   title="Canais de contato"
-                  description="Acesso rapido aos principais pontos de relacionamento com a escola."
+                  description="Acesso rápido aos principais pontos de relacionamento com a escola."
                 />
                 <View className="flex-row gap-2">
                   <ActionTile icon="call" label="Ligar" />
@@ -263,7 +263,7 @@ export function SchoolInfoScreen() {
               <SectionHeader
                 eyebrow="Dia a dia"
                 title="Acompanhe nossa presenca"
-                description="Espacos pensados para aproximar familias, escola e rotina institucional."
+                description="Espaços pensados para aproximar famílias, escola e rotina institucional."
               />
               <View className="flex-row justify-center gap-4">
                 <SocialTile icon="camera" label="Galeria" />
@@ -272,7 +272,7 @@ export function SchoolInfoScreen() {
               </View>
               <View className="flex-row gap-2">
                 <PhotoPlaceholder
-                  title="Vivencias"
+                  title="Vivências"
                   subtitle="Rotina afetiva e investigativa."
                   height={156}
                 />
@@ -283,7 +283,7 @@ export function SchoolInfoScreen() {
               <SectionHeader
                 eyebrow="Localizacao"
                 title="Onde estamos"
-                description="Informacoes praticas para o encontro com a escola."
+                description="Informações práticas para o encontro com a escola."
               />
               <Box gap="sm">
                 <Text>{info.address}</Text>
@@ -364,8 +364,8 @@ export function SchoolInfoScreen() {
           </>
         ) : (
           <EmptyState
-            title="Nenhuma informacao disponivel"
-            description="A central da escola exibira os dados institucionais quando estiverem configurados."
+            title="Nenhuma informação disponível"
+            description="A central da escola exibirá os dados institucionais quando estiverem configurados."
           />
         )}
       </ScrollView>
